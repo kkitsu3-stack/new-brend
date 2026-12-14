@@ -298,3 +298,9 @@ svg[data-stitched]{shape-rendering:geometricPrecision}
 .unified-header .ref-icon svg,.unified-header .menu-toggle svg,.unified-header .bag-trigger svg{width:25px;height:25px;stroke-width:2.65;filter:none!important}
 @media(max-width:900px){.unified-header .wordmark.brand-lockup img{width:49px;height:44px}.unified-header .ref-icon svg,.unified-header .menu-toggle svg,.unified-header .bag-trigger svg{width:24px;height:24px}}
 @media(max-width:350px){.unified-header .wordmark.brand-lockup img{width:40px;height:36px}.unified-header .ref-icon svg,.unified-header .menu-toggle svg,.unified-header .bag-trigger svg{width:20px;height:20px}}
+
+/* V1.5.5: supplied photographic embroidery, no redrawn emblem. */
+.site-header .wordmark.brand-lockup img{width:55px;height:auto;aspect-ratio:1100/977;object-fit:contain;filter:none!important;border:0;background:transparent}
+@media(max-width:900px){.unified-header .wordmark.brand-lockup img{width:49px;height:auto;aspect-ratio:1100/977}}
+@media(max-width:350px){.unified-header .wordmark.brand-lockup img{width:40px;height:auto;aspect-ratio:1100/977}}
+svg[data-stitched]{shape-rendering:geometricPrecision}.icon-stitches{pointer-events:none}

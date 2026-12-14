@@ -1,4 +1,4 @@
-name: KITSUNE V1.5.4 raised embroidery QA
+name: KITSUNE V1.5.5 supplied artwork QA
 on:
   push:
     branches: [prototype]
