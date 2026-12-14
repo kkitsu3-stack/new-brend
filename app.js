@@ -7,6 +7,7 @@ function applyPrices(input){const next=normalizePrices(input);for(const p of cat
 const sizes=["S","M","L","XL","XXL"];
 function sizesFor(id){const p=catalog.find(x=>x.id===id);return !p?[]:p.category==="headwear"?["ONE SIZE"]:sizes;}
 function matchesProduct(p,category="all",audience="all"){return (category==="all"||p.category===category)&&(audience==="all"||p.audience==="unisex"||p.audience===audience);}
+function browseProducts(category="all",audience="all",query="",sort="default",size=""){const q=String(query).trim().toLowerCase();const list=catalog.filter(p=>matchesProduct(p,category,audience)&&(!size||sizesFor(p.id).includes(size))&&(!q||[p.name,p.desc,p.mn,p.category].join(" ").toLowerCase().includes(q)));if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);return list;}
 function sanitizeWishlist(input){return Array.isArray(input)?[...new Set(input.filter(id=>typeof id==="string"&&catalog.some(p=>p.id===id)))]:[];}
 function toggleWishlist(input,id){const list=sanitizeWishlist(input);if(!catalog.some(p=>p.id===id))return list;return list.includes(id)?list.filter(x=>x!==id):[...list,id];}
 function addCartItems(input,id,size,qty){const rows=sanitizeCart(input);if(!catalog.some(p=>p.id===id)||!sizesFor(id).includes(size)||!Number.isInteger(qty)||qty<1||qty>10)return {rows,added:0};const count=rows.find(r=>r.id===id&&r.size===size)?.qty??0;const added=Math.min(qty,10-count);return {rows:added?sanitizeCart([...rows,{id,size,qty:added}]):rows,added};}
@@ -33,7 +34,8 @@ function boot(){
  const tr=(mn,en)=>lang==="en"?en:mn;
  const money=n=>new Intl.NumberFormat(lang==="en"?"en-US":"mn-MN").format(n)+" ₮";
  applyPrices(read("prices",null));
- let cart=sanitizeCart(read("cart",[])), wishlist=sanitizeWishlist(read("wishlist",[])), selectedSize=null, filter="all", audience="all", toastTimer, timerId, timerState="idle", passportState=null;
+ let cart=sanitizeCart(read("cart",[])), wishlist=sanitizeWishlist(read("wishlist",[])), selectedSize=null, filter="all", audience="all", query="", sort="default", sizeFilter="", toastTimer, timerId, timerState="idle", passportState=null;
+ if(typeof location!=="undefined"&&$("shop-query")){const p=new URLSearchParams(location.search);if(catalog.some(x=>x.category===p.get("category")))filter=p.get("category");if(["men","women"].includes(p.get("audience")))audience=p.get("audience");query=(p.get("q")||"").slice(0,100);$("shop-query").value=query;}
  const make=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e;};
  const art=p=>`<div class="studio-tile" style="--tile-x:${-(p.tile%4)*100}%;--tile-y:${-Math.floor(p.tile/4)*100}%"><img class="studio-atlas" src="assets/studio-atlas.webp" width="1024" height="768" alt="${p.name} — AI concept" loading="lazy"><img class="studio-emblem ${p.category==="headwear"?"cap-emblem":p.category==="pants"?"pants-emblem":""}" src="assets/classic-orange.svg" width="84" height="74" alt="Classic Orange placement concept" loading="lazy"></div>`;
  function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),2200);}
@@ -43,7 +45,7 @@ function boot(){
  function changeWish(p){wishlist=toggleWishlist(wishlist,p.id);write("wishlist",wishlist);refreshWishlist();renderProducts();renderDetail();toast(wishlist.includes(p.id)?tr("Хадгаллаа","Saved to wishlist"):tr("Хадгалснаас хаслаа","Removed from wishlist"));}
  function renderProducts(){
   const grid=$("products");if(!grid)return;grid.replaceChildren();
-  let list=catalog.filter(p=>matchesProduct(p,filter,audience)&&(grid.dataset.wishlist!=="true"||wishlist.includes(p.id)));if(grid.dataset.homePreview==="true")list=[...list].sort((a,b)=>[0,4,7,8,6,2,1,3,5,9].indexOf(a.tile)-[0,4,7,8,6,2,1,3,5,9].indexOf(b.tile)).slice(0,6);if($("product-count"))$("product-count").textContent=String(list.length)+tr(" загвар"," pieces");if($("shop-empty"))$("shop-empty").hidden=list.length>0;
+  let list=browseProducts(filter,audience,query,sort,sizeFilter).filter(p=>grid.dataset.wishlist!=="true"||wishlist.includes(p.id));if(grid.dataset.homePreview==="true")list=[...list].sort((a,b)=>[0,4,7,8,6,2,1,3,5,9].indexOf(a.tile)-[0,4,7,8,6,2,1,3,5,9].indexOf(b.tile)).slice(0,6);if($("product-count"))$("product-count").textContent=String(list.length)+tr(" загвар"," pieces");if($("shop-empty"))$("shop-empty").hidden=list.length>0;
   if($("wishlist-empty"))$("wishlist-empty").hidden=list.length>0;
   for(const p of list){
    const card=make("article",undefined,"product"),img=make("a",undefined,"product-art");img.href=p.id+".html";img.setAttribute("aria-label",p.name);img.innerHTML=art(p);
@@ -52,7 +54,7 @@ function boot(){
    const visit=make("a",tr("Дэлгэрэнгүй ↗","View piece ↗"),"text-link");visit.href=p.id+".html";
    const wish=make("button",wishText(p),"product-wish");wish.type="button";wish.setAttribute("aria-label",p.name+" "+wishText(p));wish.setAttribute("aria-pressed",String(wishlist.includes(p.id)));wish.addEventListener("click",()=>changeWish(p));
    const action=make("div",undefined,"product-links");action.append(visit,wish);
-   body.append(name,desc,price,action);card.append(img,body);grid.append(card);
+   const quick=make("div",undefined,"store-quick");for(const size of sizesFor(p.id)){const b=make("button",size);b.type="button";b.setAttribute("aria-label",p.name+" "+size+" "+tr("сагсанд нэмэх","add to bag"));b.addEventListener("click",()=>{const r=addCartItems(cart,p.id,size,1);if(r.added){cart=r.rows;save();toast(tr("Сагсанд нэмлээ","Added to bag"));}else toast(tr("Дээд хэмжээнд хүрсэн","Size limit reached"));});quick.append(b);}body.append(name,desc,price,action,quick);card.append(img,body);grid.append(card);
   }
  }
  function renderDetail(){const root=$("product-detail");if(!root)return;const p=catalog.find(x=>x.id===root.dataset.productId);if(!p)return;
@@ -81,6 +83,8 @@ function boot(){
  }
  document.querySelectorAll("[data-filter]").forEach(btn=>btn.addEventListener("click",()=>{filter=btn.dataset.filter;document.querySelectorAll("[data-filter]").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));renderProducts();}));
  document.querySelectorAll("[data-audience]").forEach(btn=>btn.addEventListener("click",()=>{audience=btn.dataset.audience;document.querySelectorAll("[data-audience]").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));renderProducts();}));
+ for(const b of document.querySelectorAll("[data-filter]"))b.setAttribute("aria-pressed",String(b.dataset.filter===filter));for(const b of document.querySelectorAll("[data-audience]"))b.setAttribute("aria-pressed",String(b.dataset.audience===audience));
+ $("shop-query")?.addEventListener("input",()=>{query=$("shop-query").value;renderProducts();});$("shop-sort")?.addEventListener("change",()=>{sort=$("shop-sort").value;renderProducts();});$("shop-size")?.addEventListener("change",()=>{sizeFilter=$("shop-size").value;renderProducts();});
  $("bag-open").addEventListener("click",()=>{if(!$("bag").open)$("bag").showModal()});
  $("bag-close").addEventListener("click",()=>$("bag").close());
  $("bag-clear").addEventListener("click",()=>{cart=[];save();});
@@ -106,4 +110,4 @@ function boot(){
  applyLanguage();
 }
 if(typeof document!=="undefined")boot();
-if(typeof module!=="undefined")module.exports={sanitizeCart,totals,remaining,passport,validPrice,normalizePrices,applyPrices,sanitizeWishlist,toggleWishlist,addCartItems,sizesFor,matchesProduct,catalog};
+if(typeof module!=="undefined")module.exports={sanitizeCart,totals,remaining,passport,validPrice,normalizePrices,applyPrices,sanitizeWishlist,toggleWishlist,addCartItems,sizesFor,matchesProduct,catalog,browseProducts};
