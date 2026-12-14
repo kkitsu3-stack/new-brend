@@ -10,11 +10,11 @@ function add(row){
  row.classList.add("rail-scroll");
  if(!row.hasAttribute("tabindex"))row.tabIndex=0;
  if(!row.hasAttribute("aria-label"))row.setAttribute("aria-label",label("Бүтээгдэхүүний гүйлгэлт","Product carousel"));
- const controls=document.createElement("div");controls.className="rail-controls";const prev=button("‹",label("Өмнөх","Previous")),pause=button("Ⅱ",label("Автомат гүйлгэлтийг түр зогсоох","Pause autoplay")),next=button("›",label("Дараах","Next"));pause.className="rail-pause";controls.append(prev,pause,next);row.after(controls);
- const s={row,controls,prev,pause,next,paused:false,until:0,hover:false};states.set(row,s);
- const update=()=>{const can=row.scrollWidth-row.clientWidth>2;controls.hidden=!can;pause.textContent=s.paused||reduced.matches?"▶":"Ⅱ";pause.setAttribute("aria-label",s.paused?label("Автомат гүйлгэлтийг асаах","Resume autoplay"):label("Автомат гүйлгэлтийг түр зогсоох","Pause autoplay"));pause.disabled=reduced.matches;};s.update=update;
+ const controls=document.createElement("div");controls.className="rail-controls compact-rail-controls";const pause=button("Ⅱ",label("Автомат гүйлгэлтийг түр зогсоох","Pause autoplay"));pause.className="rail-pause";controls.append(pause);const title=row.previousElementSibling;if(title?.classList.contains("category-rail-title"))title.append(controls);else row.after(controls);
+ const s={row,controls,pause,paused:false,until:0,hover:false};states.set(row,s);
+ const update=()=>{const can=row.scrollWidth-row.clientWidth>2;controls.hidden=!can||reduced.matches;pause.textContent=s.paused||reduced.matches?"▶":"Ⅱ";pause.setAttribute("aria-label",s.paused?label("Автомат гүйлгэлтийг асаах","Resume autoplay"):label("Автомат гүйлгэлтийг түр зогсоох","Pause autoplay"));pause.disabled=reduced.matches;};s.update=update;
  const hold=()=>{s.until=Date.now()+8000;};
- prev.addEventListener("click",()=>{hold();move(row,-1);});next.addEventListener("click",()=>{hold();move(row,1);});pause.addEventListener("click",()=>{s.paused=!s.paused;s.until=Date.now()+1000;update();});
+ pause.addEventListener("click",()=>{s.paused=!s.paused;s.until=Date.now()+1000;update();});
  row.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")s.hover=true;});row.addEventListener("pointerleave",()=>{s.hover=false;});for(const event of ["pointerdown","touchstart","wheel"])row.addEventListener(event,hold,{passive:true});
  row.addEventListener("keydown",e=>{if(e.target===row&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){e.preventDefault();hold();move(row,e.key==="ArrowRight"?1:-1);}});
  update();
@@ -23,5 +23,5 @@ function scan(){for(const [row,s] of states){if(!row.isConnected){s.controls.rem
 let queued=false;function queue(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;scan();});}
 scan();new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===1&&!n.classList.contains("rail-controls")&&!n.classList.contains("premium-photo"))))queue();}).observe(document.body,{childList:true,subtree:true});
 new MutationObserver(queue).observe(document.body,{subtree:true,attributes:true,attributeFilter:["data-columns","open","lang"]});window.addEventListener("resize",queue);reduced.addEventListener?.("change",queue);
-setInterval(()=>{if(document.hidden||reduced.matches)return;for(const s of states.values()){const {row,controls}=s;if(!row.isConnected||!visible(row)||s.paused||s.hover||Date.now()<s.until||row.contains(document.activeElement)||controls.contains(document.activeElement)||row.querySelector(".store-quick:not([hidden])"))continue;const dialog=document.querySelector("dialog[open]");if(dialog&&!dialog.contains(row))continue;move(row,1);}},4000);
+setInterval(()=>{if(document.hidden||reduced.matches)return;for(const s of states.values()){const {row,controls}=s;if(!row.isConnected||!visible(row)||s.paused||s.hover||Date.now()<s.until||row.contains(document.activeElement)||row.querySelector(".store-quick:not([hidden])"))continue;const dialog=document.querySelector("dialog[open]");if(dialog&&!dialog.contains(row))continue;move(row,1);}},4000);
 })();

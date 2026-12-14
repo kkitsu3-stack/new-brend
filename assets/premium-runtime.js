@@ -43,24 +43,53 @@ function start(doc,pack){
   }
   const note=doc.getElementById("model-note")?.querySelector("[data-mn][data-en]");if(note){note.dataset.mn="Бүтээгдэхүүн тус бүрийн AI моделийн концепц. Бодит өмсгөл баталгаажаагүй.";note.dataset.en="AI model concept for each piece. Not verified fit photography.";note.textContent=note.dataset[doc.documentElement.lang==="en"?"en":"mn"];}
  }
- function setupSecondary(){
-  const section=doc.querySelector(".ref-secondary"),node=section?.querySelector(".ref-banner-image");if(!node)return;
-  const keys=["campaign-secondary","campaign-signature","campaign-new","campaign-collection"].filter(valid);if(keys.length<2)return;
-  const original=node.querySelector(":scope > .premium-photo");if(!original)return;
-  const reduce=matchMedia("(prefers-reduced-motion: reduce)"),controls=doc.createElement("div");controls.className="banner-rotate-controls";
-  const make=(txt,aria)=>{const b=doc.createElement("button");b.type="button";b.textContent=txt;b.setAttribute("aria-label",aria);return b;};
-  const prev=make("‹","Previous banner"),pause=make("Ⅱ","Pause banner autoplay"),next=make("›","Next banner"),count=doc.createElement("span");count.className="banner-count";controls.append(prev,count,pause,next);section.append(controls);
-  let index=0,current=original,busy=false,paused=false,until=0,hover=false;
-  const update=()=>{count.textContent=(index+1)+" / "+keys.length;pause.textContent=paused||reduce.matches?"▶":"Ⅱ";pause.disabled=reduce.matches;pause.setAttribute("aria-label",paused?"Resume banner autoplay":"Pause banner autoplay");};update();reduce.addEventListener?.("change",update);
-  async function change(delta){if(busy)return;busy=true;const i=(index+delta+keys.length)%keys.length,a=pack[keys[i]],im=doc.createElement("img");im.className="premium-photo premium-cover";im.dataset.imageKey=keys[i];im.alt="KITSUNE campaign — AI concept";im.width=a.width;im.height=a.height;im.style.opacity="0";im.setAttribute("aria-hidden","true");im.src=a.src;
-   try{await im.decode();node.append(im);const previous=current;index=i;current=im;node.dataset.slideIndex=String(i);update();requestAnimationFrame(()=>{requestAnimationFrame(()=>{im.style.opacity="1";previous.style.opacity="0";im.removeAttribute("aria-hidden");previous.setAttribute("aria-hidden","true");setTimeout(()=>{previous.remove();busy=false;},reduce.matches?0:680);});});}catch{busy=false;}
+ function setupBanners(){
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+  const panels=[...doc.querySelectorAll(".ref-banner-image,.video-campaign-media")];
+  const variants={
+   "campaign-primary":["campaign-primary","campaign-secondary","campaign-signature","campaign-essentials"],
+   "campaign-secondary":["campaign-secondary","campaign-primary","campaign-essentials","campaign-signature"],
+   "campaign-collection":["campaign-collection","dusk-model","origin-front"],
+   "campaign-signature":["campaign-signature","ash-model","mist-model"],
+   "campaign-new":["campaign-new","stone-model","origin-women"],
+   "campaign-essentials":["campaign-essentials","ember-model","sand-model"]
+  };
+  const native={"origin-front":{src:"assets/origin-front.webp",width:1122,height:1402},"origin-women":{src:"assets/origin-women.webp",width:1122,height:1402}};
+  const asset=k=>native[k]||(valid(k)?pack[k]:null);
+  const states=[];
+  for(const node of panels){
+   const section=node.parentElement,key=node.dataset.premiumKey,keys=(variants[key]||[]).filter(k=>asset(k)),original=node.querySelector(":scope > .premium-photo");
+   if(keys.length<2||!original)continue;
+   section.classList.add("auto-banner");node.dataset.slideIndex="0";node.dataset.slideCount=String(keys.length);node.dataset.autoRotate="true";
+   const control=doc.createElement("button");control.type="button";control.className="banner-auto-pause";section.append(control);
+   const s={node,section,keys,current:original,index:0,paused:false,busy:false,last:Date.now(),control};
+   const update=()=>{control.textContent=s.paused?"▶":"Ⅱ";control.setAttribute("aria-label",s.paused?"Resume automatic image rotation":"Pause automatic image rotation");control.setAttribute("aria-pressed",String(s.paused));control.hidden=reduce.matches;};
+   control.addEventListener("click",()=>{s.paused=!s.paused;s.last=Date.now();update();});s.update=update;update();states.push(s);
   }
-  prev.addEventListener("click",()=>{until=Date.now()+8000;change(-1);});next.addEventListener("click",()=>{until=Date.now()+8000;change(1);});pause.addEventListener("click",()=>{paused=!paused;update();});
-  section.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")hover=true;});section.addEventListener("pointerleave",()=>{hover=false;});section.addEventListener("pointerdown",()=>{until=Date.now()+8000;},{passive:true});
-  setInterval(()=>{const r=section.getBoundingClientRect();if(!doc.hidden&&!reduce.matches&&!paused&&!hover&&Date.now()>=until&&r.bottom>0&&r.top<innerHeight&&!controls.contains(doc.activeElement)&&!doc.querySelector("dialog[open]"))change(1);},5000);
+  async function advance(s){
+   if(s.busy)return;s.busy=true;
+   const i=(s.index+1)%s.keys.length,a=asset(s.keys[i]),im=doc.createElement("img");
+   im.className="premium-photo premium-cover banner-slide";im.dataset.imageKey=s.keys[i];im.alt="KITSUNE campaign — AI concept";im.width=a.width;im.height=a.height;im.decoding="async";im.style.opacity="0";im.setAttribute("aria-hidden","true");im.src=a.src;
+   try{
+    await im.decode();
+    if(doc.hidden||reduce.matches||s.paused||!s.node.isConnected){s.busy=false;return;}
+    const old=s.current;s.node.append(im);s.node.classList.add("premium-ready");s.index=i;s.current=im;s.node.dataset.slideIndex=String(i);s.last=Date.now();
+    // Leave the old image fully opaque until the incoming image has faded over it.
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{im.style.opacity="1";im.removeAttribute("aria-hidden");old.setAttribute("aria-hidden","true");setTimeout(()=>{old.remove();s.busy=false;},650);}));
+   }catch{s.busy=false;s.last=Date.now();}
+  }
+  reduce.addEventListener?.("change",()=>states.forEach(s=>{s.update();s.last=Date.now();}));
+  doc.addEventListener("visibilitychange",()=>states.forEach(s=>s.last=Date.now()));
+  setInterval(()=>{
+   if(doc.hidden||reduce.matches||doc.querySelector("dialog[open]"))return;
+   for(const s of states){const r=s.section.getBoundingClientRect(),seen=r.bottom>0&&r.top<innerHeight;
+    if(!seen){s.last=Date.now();continue;}
+    if(!s.paused&&!s.busy&&Date.now()-s.last>=5000)advance(s);
+   }
+  },250);
  }
  let queued=false;const queue=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;scan();});};
- scan();setupSecondary();new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&!n.classList.contains("premium-photo"))))queue();}).observe(doc.body,{childList:true,subtree:true});
+ scan();setupBanners();new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&!n.classList.contains("premium-photo"))))queue();}).observe(doc.body,{childList:true,subtree:true});
  doc.getElementById("shop-model")?.addEventListener("change",queue);doc.documentElement.dataset.premiumAssets="ready";
 }
 if(typeof module!=="undefined")module.exports={assetIdForTile};

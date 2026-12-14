@@ -1,4 +1,4 @@
-name: KITSUNE V2.0.1 carousel QA
+name: KITSUNE V2.0.2 autoplay QA
 on:
   push:
     branches: [prototype]
@@ -8,7 +8,7 @@ permissions:
 jobs:
   browser-qa:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
