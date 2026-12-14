@@ -1,10 +1,7 @@
-# KITSUNE — Prototype v0.1
+# KITSUNE — Prototype v0.2
 
-Experimental storefront only. The main branch remains reserved for an approved release.
+Experimental storefront only. Main is reserved for an approved release. Classic Orange artwork is a web crop of the approved concept, not an embroidery machine file.
 
-- Selected identity: Classic Orange (concept 01), raster crop from the approved embroidery reference, optimized for web. Not an embroidery production file.
-- No paid services, dependencies or API keys. Open index.html in a modern browser or serve this folder using a static HTTP server.
-- Test: `node --test tests/app.test.cjs` (Node.js 18+).
-- Products, prices, QR/serial verification and club memberships are explicitly fictional. Cart and membership use local storage on this device, without personal information.
-- No checkout, real authentication, real passport, production stock, AI or Design Lab. No payments are collected.
-- GitHub Pages can serve the non-transactional prototype from this branch after repository owner enables Pages. Production commerce needs suitable hosting, backend and verified payment/inventory controls.
+No dependencies or paid services. Open index.html in a browser or serve the folder. Run `node --test tests/app.test.cjs` (Node 18+).
+
+V0.2: editorial design, MN/EN interface switch, demo admin price editor, local cart and club card, demo drop timer and passport. Prices and membership data are local to this device; no real admin authentication, orders, payments, product authentication or inventory. Product images are illustrative SVG studies, not actual photos. No AI or Design Lab. Official brand trademark, real product assets and commerce infrastructure must be validated before commercial launch.
