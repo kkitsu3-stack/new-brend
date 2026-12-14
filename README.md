@@ -37,3 +37,5 @@ V1.5.6: adds ORIGIN / 011 as a separate AI concept alongside the original ten pr
 
 
 V2.0 foundation: server-controlled preview catalogue, strict demo cart quote API, capability status and fail-closed checkout endpoint. PostgreSQL initial migration draft and architecture/release gates added. See docs/V2-ARCHITECTURE.md. Frontend, images and local demo behavior unchanged. No database, identity or live payments activated.
+
+V2.0.1: catalog and campaign product lists grouped by category into horizontal, non-duplicated rails. Manual swipe/arrow controls, 4-second visible-only autoplay; pauses during interaction and reduced motion. Related recommendations and empty-bag recommendations also scroll horizontally. Secondary gateway banner rotates four existing campaign images every 5 seconds with decoded crossfade and pause/previous/next controls. Single-item categories remain still. Grouped price sorting is within category and category order follows the first matching sorted item. No change to product, image or API data.

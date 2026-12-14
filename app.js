@@ -28,6 +28,7 @@ function remaining(end,now){return Math.max(0,Math.ceil((end-now)/1000));}
 
 function passport(code){return code.trim().toUpperCase()==="KTS-001-0001";}
 
+function groupProducts(list){const groups=new Map();for(const p of list){if(!groups.has(p.category))groups.set(p.category,[]);groups.get(p.category).push(p);}return [...groups].map(([category,items])=>({category,items}));}
 function boot(){
  const $=id=>document.getElementById(id);
  const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem("kitsune-demo:"+key))??fallback}catch{return fallback}};
@@ -46,18 +47,23 @@ function boot(){
  function wishText(p){return wishlist.includes(p.id)?tr("♥ Хадгалсан","♥ Saved"):tr("♡ Хадгалах","♡ Save");}
  function changeWish(p){wishlist=toggleWishlist(wishlist,p.id);write("wishlist",wishlist);refreshWishlist();renderProducts();renderDetail();toast(wishlist.includes(p.id)?tr("Хадгаллаа","Saved to wishlist"):tr("Хадгалснаас хаслаа","Removed from wishlist"));}
  function renderProducts(){const grid=$("products");if(grid)renderProductGrid(grid);for(const rail of document.querySelectorAll("[data-campaign-products]"))renderProductGrid(rail);}
- function renderProductGrid(grid){grid.replaceChildren();
+ function renderProductGrid(grid){const positions=new Map([...grid.querySelectorAll("[data-category-rail]")].map(r=>[r.dataset.categoryRail,r.scrollLeft]));grid.replaceChildren();grid.classList.add("category-rails");
   let list=browseProducts(filter,audience,query,sort,sizeFilter,extraFilters).filter(p=>grid.dataset.wishlist!=="true"||wishlist.includes(p.id));if(grid.dataset.homePreview==="true")list=[...list].sort((a,b)=>[0,4,7,8,6,2,1,3,5,9].indexOf(a.tile)-[0,4,7,8,6,2,1,3,5,9].indexOf(b.tile)).slice(0,6);if(grid.dataset.campaignProducts){list=grid.dataset.campaignProducts.split(",").map(id=>catalog.find(p=>p.id===id)).filter(Boolean);}
- if($("product-count"))$("product-count").textContent=String(list.length);if($("video-catalog-progress"))$("video-catalog-progress").textContent=tr("Нийт ","Viewing ")+list.length+tr(" загвар"," of "+catalog.length+" products");if($("shop-empty"))$("shop-empty").hidden=list.length>0;
+ if(grid===$("products")&&$("product-count"))$("product-count").textContent=String(list.length);if($("video-catalog-progress"))$("video-catalog-progress").textContent=tr("Нийт ","Viewing ")+list.length+tr(" загвар"," of "+catalog.length+" products");if($("shop-empty"))$("shop-empty").hidden=list.length>0;
   if($("wishlist-empty"))$("wishlist-empty").hidden=list.length>0;
-  for(const p of list){
+  const names={hoodie:["Хүүдий","Hoodies"],tee:["Футболк","T-shirts"],longsleeve:["Урт ханцуйтай цамц","Long sleeves"],sweatshirt:["Свитшот","Sweatshirts"],outerwear:["Күртэг, хүрэм","Outerwear"],pants:["Өмд","Pants"],headwear:["Малгай","Headwear"]};
+  for(const group of groupProducts(list)){
+   const section=make("section",undefined,"category-rail-section"),label=names[group.category]||[group.category,group.category],head=make("h2",tr(...label),"category-rail-title"),row=make("div",undefined,"horizontal-products");row.dataset.categoryRail=group.category;row.dataset.railCount=String(group.items.length);row.setAttribute("aria-label",tr(...label));section.append(head,row);grid.append(section);
+   for(const p of group.items){
    const card=make("article",undefined,"product"),img=make("a",undefined,"product-art");img.href=p.id+".html";img.setAttribute("aria-label",p.name);img.innerHTML=art(p);if($("shop-model")?.checked&&["noir","mist","stone"].includes(p.id)){const tile=p.id==="mist"?11:10;img.innerHTML=`<div class="studio-tile" style="--tile-x:${-(tile%4)*100}%;--tile-y:${-Math.floor(tile/4)*100}%"><img class="studio-atlas" src="assets/studio-atlas.webp" alt="${p.name} — general styling reference, not verified product photo" width="1024" height="768" loading="lazy"></div><span class="model-concept-label">STYLING CONCEPT</span>`;}
    const body=make("div",undefined,"product-body"),name=make("h3"),nameLink=make("a",p.name);nameLink.href=p.id+".html";name.append(nameLink);
    const desc=make("p",(lang==="mn"?p.mn:p.desc).split(" · ")[0]),price=make("strong",money(p.price)+" · DEMO");const swatch=make("span",undefined,"video-swatch");swatch.style.backgroundColor=p.color;const colorLine=make("div",undefined,"video-color-line");colorLine.append(swatch,make("span",tr("1 өнгө","1 Colour")));
    const visit=make("a",tr("Дэлгэрэнгүй ↗","View piece ↗"),"text-link");visit.href=p.id+".html";
    const wish=make("button",wishText(p),"product-wish");wish.type="button";wish.setAttribute("aria-label",p.name+" "+wishText(p));wish.setAttribute("aria-pressed",String(wishlist.includes(p.id)));wish.addEventListener("click",()=>changeWish(p));
    wish.classList.add("video-bookmark");wish.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" fill="'+(wishlist.includes(p.id)?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg>';const action=make("div",undefined,"product-links");action.append(visit);
-   const quick=make("div",undefined,"store-quick");for(const size of sizesFor(p.id)){const b=make("button",size);b.type="button";b.setAttribute("aria-label",p.name+" "+size+" "+tr("сагсанд нэмэх","add to bag"));b.addEventListener("click",()=>{const r=addCartItems(cart,p.id,size,1);if(r.added){cart=r.rows;save();toast(tr("Сагсанд нэмлээ","Added to bag"));}else toast(tr("Дээд хэмжээнд хүрсэн","Size limit reached"));});quick.append(b);}const toggleQuick=make("button","+","video-quick-toggle");toggleQuick.type="button";toggleQuick.setAttribute("aria-label",p.name+" "+tr("размер сонгох","select size"));toggleQuick.setAttribute("aria-expanded","false");quick.hidden=true;toggleQuick.addEventListener("click",()=>{quick.hidden=!quick.hidden;toggleQuick.setAttribute("aria-expanded",String(!quick.hidden));toggleQuick.textContent=quick.hidden?"+":"−";});body.append(name,desc,colorLine,price,action,quick);card.append(img,wish,toggleQuick,body);grid.append(card);
+   const quick=make("div",undefined,"store-quick");for(const size of sizesFor(p.id)){const b=make("button",size);b.type="button";b.setAttribute("aria-label",p.name+" "+size+" "+tr("сагсанд нэмэх","add to bag"));b.addEventListener("click",()=>{const r=addCartItems(cart,p.id,size,1);if(r.added){cart=r.rows;save();toast(tr("Сагсанд нэмлээ","Added to bag"));}else toast(tr("Дээд хэмжээнд хүрсэн","Size limit reached"));});quick.append(b);}const toggleQuick=make("button","+","video-quick-toggle");toggleQuick.type="button";toggleQuick.setAttribute("aria-label",p.name+" "+tr("размер сонгох","select size"));toggleQuick.setAttribute("aria-expanded","false");quick.hidden=true;toggleQuick.addEventListener("click",()=>{quick.hidden=!quick.hidden;toggleQuick.setAttribute("aria-expanded",String(!quick.hidden));toggleQuick.textContent=quick.hidden?"+":"−";});body.append(name,desc,colorLine,price,action,quick);card.append(img,wish,toggleQuick,body);row.append(card);
+   }
+   if(positions.has(group.category))row.scrollLeft=positions.get(group.category);
   }
  }
  function renderDetail(){const root=$("product-detail");if(!root)return;const p=catalog.find(x=>x.id===root.dataset.productId);if(!p)return;
@@ -122,7 +128,9 @@ function boot(){
  applyLanguage();
 }
 if(typeof document!=="undefined")boot();
-if(typeof module!=="undefined")module.exports={sanitizeCart,totals,remaining,passport,validPrice,normalizePrices,applyPrices,sanitizeWishlist,toggleWishlist,addCartItems,sizesFor,matchesProduct,catalog,browseProducts};
+if(typeof module!=="undefined")module.exports={sanitizeCart,totals,remaining,passport,validPrice,normalizePrices,applyPrices,sanitizeWishlist,toggleWishlist,addCartItems,sizesFor,matchesProduct,catalog,browseProducts,groupProducts};
 
 /* V1.1 optional premium image bundle; existing media remains the fallback. */
-if(typeof document!=="undefined"){const premiumScript=document.createElement("script");premiumScript.src="assets/premium-runtime.js?v=1.5.1";premiumScript.defer=true;document.head.append(premiumScript);}
+if(typeof document!=="undefined"){const premiumScript=document.createElement("script");premiumScript.src="assets/premium-runtime.js?v=2.0.1";premiumScript.defer=true;document.head.append(premiumScript);}
+
+if(typeof document!=="undefined"){const s=document.createElement("script");s.src="rails.js?v=2.0.1";s.defer=true;document.head.append(s);}

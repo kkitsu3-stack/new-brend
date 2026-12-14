@@ -307,3 +307,30 @@ svg[data-stitched]{shape-rendering:geometricPrecision}.icon-stitches{pointer-eve
 
 /* V1.5.6: native high-resolution ORIGIN photography; existing layout retained. */
 .origin-tile{overflow:hidden;background:#e9e6e1}.origin-tile>.origin-photo{display:block;width:100%;height:100%;object-fit:contain;object-position:center top;position:absolute;inset:0}.origin-gallery-photo{display:block;max-width:100%;height:auto;object-fit:contain;object-position:center top}.gallery-thumbs .origin-gallery-photo{width:100%;aspect-ratio:3/4;height:auto;object-fit:contain;background:#f2f2f2}.video-zoom [data-gallery-zoom]>.origin-gallery-photo{width:100%;height:auto;max-height:none}.origin-editorial-photo{width:100%;height:auto;display:block;object-fit:contain}.origin-editorial .origin-editorial-photo{max-width:100%;margin:0 auto 16px}
+
+/* V2.0.1: categorized horizontal product rails. No duplicate products or page-wide scrolling. */
+.products.category-rails,#collection .products.video-catalog.category-rails,.video-rail-section .products.category-rails{display:block!important;grid-template-columns:none!important;overflow:visible!important;max-width:100%;min-width:0;width:100%;scroll-snap-type:none}
+.category-rail-section{min-width:0;max-width:100%;margin:0 0 22px}
+.category-rail-title{font-size:15px;line-height:1.35;font-weight:600;margin:0;padding:12px var(--gutter) 8px;color:#151515;letter-spacing:0;text-transform:none}
+.horizontal-products,.related-grid.rail-scroll,.video-bag-recs.rail-scroll{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:42%;gap:4px!important;overflow-x:auto;overflow-y:hidden;max-width:100%;min-width:0;scroll-snap-type:x mandatory;scrollbar-width:thin;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-behavior:auto;align-items:start;padding-bottom:4px}
+.horizontal-products[data-rail-count="2"]{grid-auto-columns:56%}
+.horizontal-products[data-rail-count="1"]{grid-auto-columns:min(46%,420px)}
+#products[data-columns="1"] .horizontal-products{grid-auto-columns:90%}
+#products[data-columns="2"] .horizontal-products:not([data-rail-count="1"]){grid-auto-columns:48%}
+#products[data-columns="3"] .horizontal-products:not([data-rail-count="1"]){grid-auto-columns:31%}
+.horizontal-products>.product,.rail-scroll>a{min-width:0;max-width:100%;scroll-snap-align:start}
+.horizontal-products>.product{width:100%;margin:0}
+.rail-controls{display:flex;align-items:center;justify-content:flex-end;gap:5px;padding:4px var(--gutter);min-height:36px}
+.rail-controls[hidden]{display:none!important}
+.rail-controls button,.banner-rotate-controls button{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:36px;padding:0 6px;background:transparent;border:1px solid #d5d5d5;border-radius:2px;color:inherit;font-size:15px;cursor:pointer}
+.rail-controls button:disabled{opacity:.45;cursor:default}
+.rail-controls .rail-pause{font-size:11px;padding:0 9px;min-width:50px}
+.related-grid.rail-scroll{max-width:800px;grid-auto-columns:43%}
+.video-bag-recs.rail-scroll{grid-auto-columns:46%}
+.ref-secondary{position:relative}
+.ref-secondary .banner-rotate-controls{position:absolute;z-index:5;right:12px;bottom:12px;display:flex;align-items:center;gap:6px;color:white}
+.banner-rotate-controls button{border-color:#ffffff70;background:#1119;font-size:13px}
+.banner-rotate-controls .banner-count{font-size:11px;text-shadow:0 1px 3px #000}
+.ref-secondary .ref-banner-image>.premium-photo{transition:opacity .65s ease;pointer-events:none}
+@media(max-width:900px){.category-rail-title{padding:9px 5vw 8px;font-size:14px}.horizontal-products{grid-auto-columns:47%}.horizontal-products[data-rail-count="2"]{grid-auto-columns:56%}.horizontal-products[data-rail-count="1"]{grid-auto-columns:48%}.rail-controls{padding:3px 5vw}.ref-secondary .banner-rotate-controls{bottom:7px;right:7px}}
+@media(prefers-reduced-motion:reduce){.ref-secondary .ref-banner-image>.premium-photo{transition:none}.horizontal-products,.rail-scroll{scroll-behavior:auto!important}}

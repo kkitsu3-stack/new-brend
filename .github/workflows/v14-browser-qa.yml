@@ -1,8 +1,8 @@
-name: KITSUNE V2.0 regression QA
+name: KITSUNE V2.0.1 carousel QA
 on:
   push:
     branches: [prototype]
-    paths: ['.github/workflows/v14-browser-qa.yml', 'tests/browser-check.cjs', 'tests/final-verification.cjs', 'tests/media-guard.cjs', 'tests/commerce.test.cjs', 'api/**', 'lib/**', 'database/**']
+    paths: ['.github/workflows/v14-browser-qa.yml', 'tests/browser-check.cjs', 'tests/final-verification.cjs', 'tests/media-guard.cjs', 'tests/commerce.test.cjs', 'api/**', 'lib/**', 'database/**', 'rails.js', 'app.js', 'styles.css', 'assets/premium-runtime.js', 'tests/rails.test.cjs']
 permissions:
   contents: read
 jobs:
