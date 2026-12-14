@@ -1,0 +1,4 @@
+const test=require("node:test");const assert=require("node:assert/strict");const {nextFrame,readingPercent}=require("../cinematic.js");
+test("frame navigation wraps both ways",()=>{assert.equal(nextFrame(0,-1,4),3);assert.equal(nextFrame(3,1,4),0);assert.equal(nextFrame(1,1,4),2);});
+test("invalid frames stay safe",()=>{assert.equal(nextFrame(0,1,0),0);assert.equal(nextFrame(NaN,0,4),0);assert.equal(nextFrame(2,NaN,4),2);});
+test("scroll progress clamps and handles short pages",()=>{assert.equal(readingPercent(500,1500,500),50);assert.equal(readingPercent(-10,1500,500),0);assert.equal(readingPercent(2000,1500,500),100);assert.equal(readingPercent(0,500,500),0);});
