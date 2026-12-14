@@ -6,7 +6,7 @@ const root=path.resolve(__dirname,".."),pages=fs.readdirSync(root).filter(x=>x.e
 const types={".html":"text/html;charset=utf-8",".js":"application/javascript",".css":"text/css",".svg":"image/svg+xml",".webp":"image/webp"};
 const server=http.createServer((req,res)=>{const name=decodeURIComponent(new URL(req.url,"http://localhost").pathname).replace(/^\//,"")||"index.html";const p=path.resolve(root,name);if(!p.startsWith(root+path.sep)||!fs.existsSync(p)||!fs.statSync(p).isFile()){res.writeHead(404);return res.end();}res.setHeader("Content-Type",types[path.extname(p)]||"application/octet-stream");fs.createReadStream(p).pipe(res);});
 async function run(){
- assert.equal(pages.length,20);await new Promise(r=>server.listen(0,"127.0.0.1",r));const base="http://127.0.0.1:"+server.address().port+"/";
+ assert.equal(pages.length,21);await new Promise(r=>server.listen(0,"127.0.0.1",r));const base="http://127.0.0.1:"+server.address().port+"/";
  let checks=0,errors=[];const check=(v,msg)=>{checks++;if(!v)errors.push(msg);};
  for(const [engine,kind,views] of [["Chromium",chromium,[{width:320,height:700},{width:390,height:844},{width:768,height:1024},{width:1440,height:900}]],["WebKit",webkit,[{width:390,height:844},{width:1440,height:900}]]]){
   const browser=await kind.launch({headless:true});
@@ -17,7 +17,7 @@ async function run(){
      try{
       await page.goto(base+name,{waitUntil:"load"});await page.waitForFunction(()=>document.documentElement.dataset.premiumAssets==="ready",{},{timeout:10000});
       const status=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth,ids:[...document.querySelectorAll("[id]")].map(x=>x.id),broken:[...document.images].filter(x=>x.complete&&x.naturalWidth===0&&x.getAttribute("src")).map(x=>x.getAttribute("src")),catalog:document.querySelectorAll("#products .product").length,pack:Object.keys(window.KITSUNE_PREMIUM||{}).length}));
-      check(status.overflow<=2,label+" horizontal overflow "+status.overflow);check(new Set(status.ids).size===status.ids.length,label+" duplicate IDs");check(!status.broken.length,label+" broken image");check(status.pack===42,label+" missing pack");check(!issue.length,label+" runtime "+issue.join(";"));if(name==="shop.html")check(status.catalog===10,label+" catalogue");
+      check(status.overflow<=2,label+" horizontal overflow "+status.overflow);check(new Set(status.ids).size===status.ids.length,label+" duplicate IDs");check(!status.broken.length,label+" broken image");check(status.pack===42,label+" missing pack");check(!issue.length,label+" runtime "+issue.join(";"));if(name==="shop.html")check(status.catalog===11,label+" catalogue");
       if(await page.locator("#product-detail").count()){
        const size=page.locator("[data-size]").first();await size.click();check(await page.locator("#detail-add").isEnabled(),label+" size");await page.locator("[data-gallery-view=back]").click();check(await page.locator("[data-gallery-main=back]").isVisible(),label+" gallery");
        await page.locator("#zoom-open").click();check(await page.locator("#zoom-dialog").isVisible(),label+" zoom");await page.locator("#zoom-close").click();await page.waitForFunction(()=>!document.getElementById("zoom-dialog").open);

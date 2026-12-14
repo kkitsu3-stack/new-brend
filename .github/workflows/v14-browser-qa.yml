@@ -1,4 +1,4 @@
-name: KITSUNE V1.5.5 supplied artwork QA
+name: KITSUNE V1.5.6 ORIGIN photography QA
 on:
   push:
     branches: [prototype]
@@ -19,7 +19,7 @@ jobs:
         run: |
           npm install --no-save --package-lock=false playwright@1.51.1
           npx playwright install --with-deps chromium webkit
-      - name: All 20 pages and browser interaction checks
+      - name: All 21 pages and browser interaction checks
         run: node tests/browser-check.cjs
       - name: Cold first paint and model framing
         run: node tests/media-guard.cjs

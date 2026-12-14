@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,".."),pages=fs.readdirSync(root).filter(x=>x.e
 const out=path.join(root,"qa-output");fs.mkdirSync(out,{recursive:true});
 const mime={".html":"text/html; charset=utf-8",".js":"application/javascript",".css":"text/css",".svg":"image/svg+xml",".webp":"image/webp"};
 const server=http.createServer((req,res)=>{const file=path.resolve(root,decodeURIComponent(new URL(req.url,"http://localhost").pathname).replace(/^\//,"")||"index.html");if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);return res.end();}res.setHeader("Content-Type",mime[path.extname(file)]||"application/octet-stream");fs.createReadStream(file).pipe(res);});
-async function run(){assert.equal(pages.length,20);await new Promise(r=>server.listen(0,"127.0.0.1",r));const base="http://127.0.0.1:"+server.address().port+"/";const rows=[],errors=[];let decoded=0;
+async function run(){assert.equal(pages.length,21);await new Promise(r=>server.listen(0,"127.0.0.1",r));const base="http://127.0.0.1:"+server.address().port+"/";const rows=[],errors=[];let decoded=0;
 for(const [engine,kind,viewport] of [["Chromium",chromium,{width:390,height:844}],["Chromium",chromium,{width:1440,height:900}],["WebKit",webkit,{width:390,height:844}],["WebKit",webkit,{width:1440,height:900}]]){
  const browser=await kind.launch({headless:true});
  try{for(const name of pages){
@@ -26,6 +26,6 @@ for(const [engine,kind,viewport] of [["Chromium",chromium,{width:390,height:844}
  }catch(e){errors.push({label,error:e.message});}finally{await context.close();}
  }}finally{await browser.close();}
 }
-const nums=rows.map(r=>r.readyMs).sort((a,b)=>a-b),median=nums[Math.floor(nums.length/2)];const report={pages:pages.length,views:rows.length,decoded,localColdReadyMedianMs:median,localColdReadyMaxMs:Math.max(...nums),payloadMin:Math.min(...rows.map(r=>r.bytes)),payloadMax:Math.max(...rows.map(r=>r.bytes)),packBytes:rows[0]?.packBytes,errors,rows};fs.writeFileSync(path.join(out,"metrics.json"),JSON.stringify(report,null,2));console.log("QA_SUMMARY "+JSON.stringify({...report,rows:undefined}));console.log("QA_METRICS "+JSON.stringify(rows.filter(r=>r.label.endsWith("-index")||r.label.endsWith("-shop")||r.label.endsWith("-shadow"))));if(errors.length||rows.length!==80||decoded!==168)process.exitCode=1;
+const nums=rows.map(r=>r.readyMs).sort((a,b)=>a-b),median=nums[Math.floor(nums.length/2)];const report={pages:pages.length,views:rows.length,decoded,localColdReadyMedianMs:median,localColdReadyMaxMs:Math.max(...nums),payloadMin:Math.min(...rows.map(r=>r.bytes)),payloadMax:Math.max(...rows.map(r=>r.bytes)),packBytes:rows[0]?.packBytes,errors,rows};fs.writeFileSync(path.join(out,"metrics.json"),JSON.stringify(report,null,2));console.log("QA_SUMMARY "+JSON.stringify({...report,rows:undefined}));console.log("QA_METRICS "+JSON.stringify(rows.filter(r=>r.label.endsWith("-index")||r.label.endsWith("-shop")||r.label.endsWith("-shadow"))));if(errors.length||rows.length!==84||decoded!==168)process.exitCode=1;
 }
 run().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server.close());
