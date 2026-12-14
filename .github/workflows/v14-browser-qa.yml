@@ -1,8 +1,8 @@
-name: KITSUNE V1.4 browser QA
+name: KITSUNE V1.5 final QA
 on:
   push:
     branches: [prototype]
-    paths: ['.github/workflows/v14-browser-qa.yml', 'tests/browser-check.cjs']
+    paths: ['.github/workflows/v14-browser-qa.yml', 'tests/browser-check.cjs', 'tests/final-verification.cjs']
 permissions:
   contents: read
 jobs:
@@ -10,7 +10,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
       - name: Logic regression tests
         run: node --test tests/*.test.cjs
       - name: Install test-only browser tooling
@@ -19,3 +21,12 @@ jobs:
           npx playwright install --with-deps chromium webkit
       - name: All 20 pages and browser interaction checks
         run: node tests/browser-check.cjs
+      - name: Visual evidence and local performance audit
+        run: node tests/final-verification.cjs
+      - name: Save visual evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kitsune-v15-visual-qa
+          path: qa-output/
+          retention-days: 7

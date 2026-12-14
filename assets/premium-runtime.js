@@ -9,7 +9,7 @@ function start(doc,pack){
  function photo(node,key,cover=false){
   if(!node||!valid(key)||node.dataset.premiumKey===key)return;
   const a=pack[key],old=node.querySelector(":scope > .premium-photo");
-  node.dataset.premiumKey=key;const im=doc.createElement("img");im.className="premium-photo"+(cover?" premium-cover":"");im.alt=(key.startsWith("campaign-")?"KITSUNE campaign":key.replace(/-/g," "))+" — AI concept";im.width=a.width;im.height=a.height;im.decoding="async";im.loading=node.closest(".ref-primary,.drop-visual,.look-cover-image,.video-campaign:first-child")?"eager":"lazy";
+  node.dataset.premiumKey=key;const im=doc.createElement("img");im.className="premium-photo"+(cover?" premium-cover":"");im.alt=(key.startsWith("campaign-")?"KITSUNE campaign":key.replace(/-/g," "))+" — AI concept";im.width=a.width;im.height=a.height;im.decoding="async";im.loading=node.closest(".ref-primary,.drop-visual,.look-cover-image,.video-campaign:first-child")?"eager":"lazy";if(im.loading==="eager")im.fetchPriority="high";
   im.addEventListener("error",()=>{if(node.dataset.premiumKey===key){delete node.dataset.premiumKey;node.classList.remove("premium-ready");im.remove();}});
   im.addEventListener("load",()=>{if(node.dataset.premiumKey!==key){im.remove();return;}if(old&&old!==im)old.remove();node.classList.add("premium-ready");});
   node.append(im);im.src=a.src;if(im.complete&&im.naturalWidth>0){if(old&&old!==im)old.remove();node.classList.add("premium-ready");}
