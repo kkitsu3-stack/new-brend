@@ -222,3 +222,34 @@ button,a,input,select{font-family:inherit}button:focus-visible,a:focus-visible,i
 @media(max-width:350px){.unified-header.site-header{padding:0 3vw;gap:1px}.unified-header .ref-icon{min-width:25px}.unified-header .ref-icon svg{width:17px;height:17px}.unified-header .brand-word{font-size:8px;letter-spacing:.25em;padding-left:.25em}.video-gateway .ref-banner-actions a{padding:8px 10px}.video-grid-controls button{min-width:19px}.filter-toolbar button#filter-open,.video-model-toggle{font-size:10px}}
 @media(min-width:901px){#collection .products.video-catalog{grid-template-columns:repeat(4,minmax(0,1fr))}.video-rail-section .video-product-rail{grid-auto-columns:24%}.footer-main.rebuild-footer{padding:10px 8% 32px}.video-footer-accordions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}}
 @media(prefers-reduced-motion:reduce){.video-model-toggle input:before{transition:none}}
+
+/* V1.3 interaction refinements only: no resting layout or image changes. */
+:root{--motion-panel:220ms;--motion-menu:180ms;--motion-gallery:150ms}
+html.motion-modal-open,html.motion-menu-open{overflow:hidden;overscroll-behavior:none}
+html.motion-modal-open body,html.motion-menu-open body{overscroll-behavior:none}
+#bag,#global-search,#filter-dialog,.video-zoom,.mobile-menu,.shop-mega-panel{overscroll-behavior:contain;scroll-behavior:auto;-webkit-overflow-scrolling:touch}
+#bag[open],#global-search[open],#filter-dialog[open]{animation:motion-panel-in var(--motion-panel) cubic-bezier(.2,.7,.2,1) both}
+#zoom-dialog[open],#look-dialog[open]{animation:motion-fade-in var(--motion-gallery) ease-out both}
+#bag[open]::backdrop,#global-search[open]::backdrop,#filter-dialog[open]::backdrop{animation:motion-backdrop var(--motion-panel) ease-out}
+.mobile-menu:not([hidden]){animation:motion-menu-in var(--motion-menu) ease-out both}
+.shop-mega[open] .shop-mega-panel{animation:motion-menu-in var(--motion-menu) ease-out both}
+.site-header.motion-menu-open,.reference-home .site-header.motion-menu-open{color:#151515;background:white}
+.motion-gallery-in{animation:motion-fade-in var(--motion-gallery) ease-out}
+.detail-photo{touch-action:pan-y}
+.video-zoom{scroll-behavior:auto;overscroll-behavior:contain}
+.video-product-rail{scroll-snap-type:x proximity;scroll-behavior:auto;-webkit-overflow-scrolling:touch}
+.rebuild-filter-bar .filters{overscroll-behavior-x:contain;scroll-behavior:auto;-webkit-overflow-scrolling:touch}
+.store-quick:not([hidden]){animation:motion-menu-in var(--motion-menu) ease-out both}
+@keyframes motion-panel-in{from{transform:translateX(100%)}to{transform:translateX(0)}}
+@keyframes motion-menu-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes motion-fade-in{from{opacity:.65}to{opacity:1}}
+@keyframes motion-backdrop{from{opacity:0}to{opacity:1}}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:90ms ease-out both motion-page-out}
+::view-transition-new(root){animation:140ms ease-out both motion-fade-in}
+@keyframes motion-page-out{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ #bag[open],#global-search[open],#filter-dialog[open],#zoom-dialog[open],#look-dialog[open],.mobile-menu:not([hidden]),.shop-mega[open] .shop-mega-panel,.motion-gallery-in,.store-quick:not([hidden]){animation:none!important}
+ #bag[open]::backdrop,#global-search[open]::backdrop,#filter-dialog[open]::backdrop,::view-transition-old(root),::view-transition-new(root){animation:none!important}
+}

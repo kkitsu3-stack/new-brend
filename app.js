@@ -1,4 +1,6 @@
 "use strict";
+function showPanel(dialog,trigger){if(!dialog||dialog.open)return;if(typeof window!=="undefined"&&window.KITSUNE_MOTION)window.KITSUNE_MOTION.open(dialog,trigger);else dialog.showModal();}
+function closePanel(dialog){if(!dialog?.open)return;if(typeof window!=="undefined"&&window.KITSUNE_MOTION)window.KITSUNE_MOTION.close(dialog);else dialog.close();}
 const catalog=[{"id":"shadow","name":"SHADOW / 001","category":"hoodie","color":"#242326","price":129000,"desc":"Obsidian · Oversized hoodie","mn":"Хар · Сул загварын хүүдий","audience":"unisex","tile":0},{"id":"ash","name":"ASH / 002","category":"hoodie","color":"#65605e","price":129000,"desc":"Graphite · Oversized hoodie","mn":"Саарал · Сул загварын хүүдий","audience":"unisex","tile":1},{"id":"form","name":"FORM / 003","category":"tee","color":"#d6d0c5","price":69000,"desc":"Ivory · Relaxed tee","mn":"Крем · Сул загварын футболк","audience":"unisex","tile":2},{"id":"ember","name":"EMBER / 004","category":"longsleeve","color":"#493327","price":89000,"desc":"Espresso · Long sleeve","mn":"Бор · Урт ханцуйтай цамц","audience":"unisex","tile":3},{"id":"noir","name":"NOIR / 005","category":"outerwear","color":"#242322","price":199000,"desc":"Obsidian · Bomber jacket","mn":"Хар · Бомбер күртэг","audience":"men","tile":4},{"id":"sand","name":"SAND / 006","category":"sweatshirt","color":"#e0d1b9","price":109000,"desc":"Sand · Crewneck","mn":"Элсэн шаргал · Дугуй захтай цамц","audience":"unisex","tile":5},{"id":"fox-cap","name":"FOX CAP / 007","category":"headwear","color":"#242326","price":49000,"desc":"Obsidian · Signature cap","mn":"Хар · Саравчтай малгай","audience":"unisex","tile":6},{"id":"stone","name":"STONE / 008","category":"pants","color":"#66615b","price":119000,"desc":"Stone · Wide cargo pants","mn":"Саарал · Сул карго өмд","audience":"unisex","tile":7},{"id":"mist","name":"MIST / 009","category":"hoodie","color":"#242326","price":119000,"desc":"Obsidian · Cropped hoodie","mn":"Хар · Богино загварын эмэгтэй хүүдий","audience":"women","tile":8},{"id":"dusk","name":"DUSK / 010","category":"outerwear","color":"#494b35","price":179000,"desc":"Olive · Utility jacket","mn":"Олив · Хөнгөн хүрэм","audience":"unisex","tile":9}];
 const basePrices=Object.freeze(Object.fromEntries(catalog.map(p=>[p.id,p.price])));
 function validPrice(value){return typeof value==="number"&&Number.isSafeInteger(value)&&value>=1000&&value<=10000000;}
@@ -70,7 +72,7 @@ function boot(){
  for(const btn of document.querySelectorAll("[data-size]"))btn.addEventListener("click",()=>{selectedSize=sizesFor(detailProduct.id).includes(btn.dataset.size)?btn.dataset.size:null;renderDetail();$("detail-status").textContent="";});
  $("detail-add").addEventListener("click",()=>{const q=Number($("detail-qty").value),r=addCartItems(cart,detailProduct.id,selectedSize,q);if(!r.added){$("detail-status").textContent=tr("Размер сонгоно уу. Нэг размерын дээд хэмжээ 10.","Select a size. Limit: 10 per size.");return;}cart=r.rows;save();$("detail-status").textContent=r.added<q?tr("Дээд хэмжээнд тохируулан нэмлээ.","Added up to the per-size limit."):tr("Сагсанд нэмлээ.","Added to bag.");toast($("detail-status").textContent);});
  $("detail-wish").addEventListener("click",()=>changeWish(detailProduct));
- $("zoom-open").addEventListener("click",()=>{if(!$("zoom-dialog").open)$("zoom-dialog").showModal()});$("zoom-close").addEventListener("click",()=>$("zoom-dialog").close());
+ $("zoom-open").addEventListener("click",()=>showPanel($("zoom-dialog"),$("zoom-open")));$("zoom-close").addEventListener("click",()=>closePanel($("zoom-dialog")));
  }
  function renderBag(){
   const t=totals(cart),items=$("bag-items");$("bag-count").textContent=String(t.qty);$("bag-total").textContent=tr("Нийт: ","Total: ")+money(t.amount)+" · DEMO";items.replaceChildren();
@@ -91,14 +93,14 @@ function boot(){
  $("shop-model")?.addEventListener("change",()=>{$("model-note").hidden=!$("shop-model").checked;renderProducts();});
  $("shop-query")?.addEventListener("input",()=>{query=$("shop-query").value;renderProducts();});$("shop-sort")?.addEventListener("change",()=>{sort=$("shop-sort").value;renderProducts();});$("shop-size")?.addEventListener("change",()=>{sizeFilter=$("shop-size").value;renderProducts();});
  if($("filter-dialog")){
- const dialog=$("filter-dialog");$("filter-open").addEventListener("click",()=>dialog.showModal());$("filter-close").addEventListener("click",()=>dialog.close());$("filter-apply").addEventListener("click",()=>dialog.close());
+ const dialog=$("filter-dialog");$("filter-open").addEventListener("click",()=>showPanel(dialog,$("filter-open")));$("filter-close").addEventListener("click",()=>closePanel(dialog));$("filter-apply").addEventListener("click",()=>closePanel(dialog));
  for(const [id,key] of [["shop-min","min"],["shop-max","max"],["shop-color","color"]])$(id).addEventListener("input",()=>{extraFilters[key]=$(id).value;renderProducts();});
  $("filter-reset").addEventListener("click",()=>{filter=audience="all";query=sizeFilter="";sort="default";extraFilters={min:"",max:"",color:""};for(const id of ["shop-query","shop-size","shop-min","shop-max","shop-color"])$(id).value="";$("shop-sort").value="default";for(const b of document.querySelectorAll("[data-filter]"))b.setAttribute("aria-pressed",String(b.dataset.filter==="all"));for(const b of document.querySelectorAll("[data-audience]"))b.setAttribute("aria-pressed",String(b.dataset.audience==="all"));renderProducts();});
  }
- $("bag-open").addEventListener("click",()=>{if(!$("bag").open)$("bag").showModal()});
- $("bag-close").addEventListener("click",()=>$("bag").close());
+ $("bag-open").addEventListener("click",()=>showPanel($("bag"),$("bag-open")));
+ $("bag-close").addEventListener("click",()=>closePanel($("bag")));
  $("bag-clear").addEventListener("click",()=>{cart=[];save();});
- $("bag").addEventListener("click",e=>{if(e.target===$("bag")){const r=$("bag").getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$("bag").close();}});
+ $("bag").addEventListener("click",e=>{if(e.target===$("bag")){const r=$("bag").getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closePanel($("bag"));}});
  $("timer-start")?.addEventListener("click",()=>{
   clearInterval(timerId);const end=Date.now()+60000;
   function tick(){const s=remaining(end,Date.now());$("countdown").textContent=[0,Math.floor(s/60),s%60].map(n=>String(n).padStart(2,"0")).join(" : ");if(!s){clearInterval(timerId);timerState="done";timerLabel();}}

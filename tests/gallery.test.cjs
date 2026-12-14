@@ -1,2 +1,5 @@
 const test=require("node:test");const assert=require("node:assert/strict");const {validGalleryView}=require("../gallery.js");test("gallery validates view",()=>{for(const v of ["front","back","side","detail"])assert.equal(validGalleryView(v),v);assert.equal(validGalleryView("unknown"),"front");});
 const {galleryStep}=require("../gallery.js");test("gallery swipe wraps",()=>{assert.equal(galleryStep("front",-1),"detail");assert.equal(galleryStep("detail",1),"front");assert.equal(galleryStep("back",1),"side");});
+const {gallerySwipe,visibleGalleryView}=require("../gallery.js");
+test("horizontal swipe ignores vertical scrolling",()=>{assert.equal(gallerySwipe(-80,12),1);assert.equal(gallerySwipe(80,12),-1);assert.equal(gallerySwipe(60,60),0);assert.equal(gallerySwipe(20,1),0);});
+test("zoom remembers most visible view",()=>{const frames=[{view:"front",top:-100,bottom:100},{view:"back",top:100,bottom:700},{view:"side",top:700,bottom:1300}];assert.equal(visibleGalleryView(frames,0,600,"front"),"back");assert.equal(visibleGalleryView(frames,760,1200,"front"),"side");assert.equal(visibleGalleryView([],0,600,"detail"),"detail");});

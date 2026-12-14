@@ -23,12 +23,12 @@ function cinematicBoot(doc,win){
  const slides=Array.from(doc.querySelectorAll("[data-look-slide]"));let index=0;
  if(!dialog||!open||!close||!prev||!next||!counter||!slides.length||typeof dialog.showModal!=="function")return;
  function show(i){index=nextFrame(i,0,slides.length);slides.forEach((slide,j)=>{slide.hidden=j!==index;});counter.textContent=String(index+1).padStart(2,"0")+" / "+String(slides.length).padStart(2,"0");}
- open.hidden=false;open.addEventListener("click",()=>{show(0);if(!dialog.open)dialog.showModal();close.focus();});
- close.addEventListener("click",()=>dialog.close());
+ open.hidden=false;open.addEventListener("click",()=>{show(0);if(!dialog.open){if(win.KITSUNE_MOTION)win.KITSUNE_MOTION.open(dialog,open);else dialog.showModal();}close.focus({preventScroll:true});});
+ close.addEventListener("click",()=>{if(win.KITSUNE_MOTION)win.KITSUNE_MOTION.close(dialog);else dialog.close();});
  prev.addEventListener("click",()=>show(nextFrame(index,-1,slides.length)));
  next.addEventListener("click",()=>show(nextFrame(index,1,slides.length)));
  dialog.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();show(nextFrame(index,e.key==="ArrowRight"?1:-1,slides.length));}});
- dialog.addEventListener("close",()=>open.focus());
+ dialog.addEventListener("close",()=>open.focus({preventScroll:true}));
  show(0);
 }
 if(typeof document!=="undefined"&&typeof window!=="undefined")cinematicBoot(document,window);
