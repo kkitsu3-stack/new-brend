@@ -352,3 +352,6 @@ svg[data-stitched]{shape-rendering:geometricPrecision}.icon-stitches{pointer-eve
 .auto-banner .ref-banner-copy,.auto-banner .video-campaign-copy{z-index:3}
 @media(max-width:900px){.category-rail-title{padding-block:7px}.video-rail-section .video-shop-link{padding-top:8px;padding-bottom:13px}.auto-banner .banner-auto-pause{right:7px;bottom:7px}}
 @media(prefers-reduced-motion:reduce){.auto-banner .premium-photo{transition:none!important}}
+
+/* Ensure primary banner's older crop rule cannot override safe framing. */
+.ref-primary.auto-banner .ref-banner-image.premium-ready>.premium-photo,.ref-secondary.auto-banner .ref-banner-image.premium-ready>.premium-photo,.video-campaign.auto-banner .video-campaign-media.premium-ready>.premium-photo{object-position:50% 0%!important}
