@@ -35,7 +35,7 @@ function boot(){
  function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),2200);}
  function save(){write("cart",cart);renderBag();}
  function renderProducts(){
-  const grid=$("products");grid.replaceChildren();
+  const grid=$("products");if(!grid)return;grid.replaceChildren();
   for(const p of catalog.filter(p=>filter==="all"||p.category===filter)){
    const card=make("article",undefined,"product"),img=make("div",undefined,"product-art");img.innerHTML=art(p);
    const body=make("div",undefined,"product-body"),name=make("h3",p.name),desc=make("p",lang==="mn"?({shadow:"Обсидиан · Сул загварын хүүдий",ash:"Саарал · Сул загварын хүүдий",form:"Цайвар · Зузаан футболк"}[p.id]):p.desc),price=make("strong",money(p.price)+" · DEMO");
@@ -47,7 +47,7 @@ function boot(){
     if(found&&found.qty>=10){toast(tr("Туршилтын дээд хэмжээ: 10","Demo limit: 10"));return;}
     cart=sanitizeCart([...cart,{id:p.id,size:select.value,qty:1}]);save();toast(tr("Сагсанд нэмлээ","Added to bag"));
    });
-   body.append(name,desc,price,label,select,add);card.append(img,body);grid.append(card);
+   if(grid.dataset.homePreview==="true"){const visit=make("a",tr("Коллекц үзэх ↗","Explore collection ↗"),"text-link");visit.href="shop.html";body.append(name,desc,visit);}else{body.append(name,desc,price,label,select,add);}card.append(img,body);grid.append(card);
   }
  }
  function renderBag(){
@@ -67,23 +67,22 @@ function boot(){
  $("bag-close").addEventListener("click",()=>$("bag").close());
  $("bag-clear").addEventListener("click",()=>{cart=[];save();});
  $("bag").addEventListener("click",e=>{if(e.target===$("bag")){const r=$("bag").getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$("bag").close();}});
- $("timer-start").addEventListener("click",()=>{
+ $("timer-start")?.addEventListener("click",()=>{
   clearInterval(timerId);const end=Date.now()+60000;
   function tick(){const s=remaining(end,Date.now());$("countdown").textContent=[0,Math.floor(s/60),s%60].map(n=>String(n).padStart(2,"0")).join(" : ");if(!s){clearInterval(timerId);timerState="done";timerLabel();}}
   timerState="running";timerLabel();tick();timerId=setInterval(tick,250);
  });
  let member=read("member",null);
- function memberView(){if(typeof member==="string"&&/^DEMO-[A-Z0-9]{6}$/.test(member)){$("member-id").textContent="NO. "+member;$("club-status").textContent=tr("Энэ төхөөрөмжид хадгалсан туршилтын карт.","Demo card saved on this device."); $("club-join").textContent=tr("ТУРШИЛТЫН КАРТ УСТГАХ","RESET DEMO MEMBERSHIP");}else{member=null;$("member-id").textContent="NO. ————";$("club-status").textContent="";$("club-join").textContent=tr("ТУРШИЛТЫН КАРТ ↗","DEMO MEMBERSHIP ↗");}}
- $("club-join").addEventListener("click",()=>{member=member?null:"DEMO-"+Math.random().toString(36).slice(2,8).toUpperCase().padEnd(6,"0");write("member",member);memberView();});
- $("passport-form").addEventListener("submit",e=>{e.preventDefault();passportState=passport($("serial").value);passportView();});
- function timerLabel(){$("timer-start").textContent=timerState==="running"?tr("Таймер дахин эхлүүлэх","Restart demo timer"):timerState==="done"?tr("Дахин турших","Try again"):tr("Туршилтын таймер эхлүүлэх","Start demo timer");}
- function passportView(){$("passport-result").textContent=passportState===null?"":passportState?tr("DEMO MATCH — SHADOW / 001 · Бодит баталгаажуулалт биш.","DEMO MATCH — SHADOW / 001 · Not real authentication."):tr("Жишээ код олдсонгүй. KTS-001-0001 кодоор туршаарай.","Sample not found. Try KTS-001-0001.");}
+ function memberView(){if(!$("club-join"))return;if(typeof member==="string"&&/^DEMO-[A-Z0-9]{6}$/.test(member)){$("member-id").textContent="NO. "+member;$("club-status").textContent=tr("Энэ төхөөрөмжид хадгалсан туршилтын карт.","Demo card saved on this device."); $("club-join").textContent=tr("ТУРШИЛТЫН КАРТ УСТГАХ","RESET DEMO MEMBERSHIP");}else{member=null;$("member-id").textContent="NO. ————";$("club-status").textContent="";$("club-join").textContent=tr("ТУРШИЛТЫН КАРТ ↗","DEMO MEMBERSHIP ↗");}}
+ $("club-join")?.addEventListener("click",()=>{member=member?null:"DEMO-"+Math.random().toString(36).slice(2,8).toUpperCase().padEnd(6,"0");write("member",member);memberView();});
+ $("passport-form")?.addEventListener("submit",e=>{e.preventDefault();passportState=passport($("serial").value);passportView();});
+ function timerLabel(){if(!$("timer-start"))return;$("timer-start").textContent=timerState==="running"?tr("Таймер дахин эхлүүлэх","Restart demo timer"):timerState==="done"?tr("Дахин турших","Try again"):tr("Туршилтын таймер эхлүүлэх","Start demo timer");}
+ function passportView(){if(!$("passport-result"))return;$("passport-result").textContent=passportState===null?"":passportState?tr("DEMO MATCH — SHADOW / 001 · Бодит баталгаажуулалт биш.","DEMO MATCH — SHADOW / 001 · Not real authentication."):tr("Жишээ код олдсонгүй. KTS-001-0001 кодоор туршаарай.","Sample not found. Try KTS-001-0001.");}
  function adminFields(){const target=$("admin-fields");target.replaceChildren();for(const p of catalog){const label=make("label",p.name);label.htmlFor="price-"+p.id;const input=make("input");input.id=label.htmlFor;input.type="number";input.min="1000";input.max="10000000";input.step="1";input.required=true;input.value=String(p.price);target.append(label,input);}}
  function priceField(id){return Array.from($("admin-fields").children).find(e=>e.id==="price-"+id);}
- $("admin-open").addEventListener("click",()=>{adminFields();$("admin-status").textContent="";if(!$("admin").open)$("admin").showModal();});
- $("admin-close").addEventListener("click",()=>$("admin").close());
- $("admin-form").addEventListener("submit",e=>{e.preventDefault();const values=Object.fromEntries(catalog.map(p=>[p.id,Number(priceField(p.id).value)]));if(!Object.values(values).every(validPrice)){$("admin-status").textContent=tr("Үнэ 1,000–10,000,000 ₮ хооронд бүхэл тоо байна.","Enter whole prices between 1,000 and 10,000,000 MNT.");return;}write("prices",applyPrices(values));renderProducts();renderBag();$("admin-status").textContent=tr("Энэ төхөөрөмжид хадгаллаа.","Saved on this device.");});
- $("admin-reset").addEventListener("click",()=>{write("prices",applyPrices(null));adminFields();renderProducts();renderBag();$("admin-status").textContent=tr("Анхны жишээ үнийг сэргээсэн.","Default demo prices restored.");});
+ if($("admin-form"))adminFields();
+ $("admin-form")?.addEventListener("submit",e=>{e.preventDefault();const values=Object.fromEntries(catalog.map(p=>[p.id,Number(priceField(p.id).value)]));if(!Object.values(values).every(validPrice)){$("admin-status").textContent=tr("Үнэ 1,000–10,000,000 ₮ хооронд бүхэл тоо байна.","Enter whole prices between 1,000 and 10,000,000 MNT.");return;}write("prices",applyPrices(values));renderProducts();renderBag();$("admin-status").textContent=tr("Энэ төхөөрөмжид хадгаллаа.","Saved on this device.");});
+ $("admin-reset")?.addEventListener("click",()=>{write("prices",applyPrices(null));adminFields();renderProducts();renderBag();$("admin-status").textContent=tr("Анхны жишээ үнийг сэргээсэн.","Default demo prices restored.");});
  function applyLanguage(){document.documentElement.lang=lang;for(const el of document.querySelectorAll("[data-mn][data-en]"))el.textContent=el.dataset[lang];$("lang-toggle").textContent=lang==="mn"?"EN":"MN";$("lang-toggle").setAttribute("aria-label",tr("Switch to English","Монгол хэл рүү шилжих"));renderProducts();renderBag();memberView();timerLabel();passportView();}
  $("lang-toggle").addEventListener("click",()=>{lang=lang==="mn"?"en":"mn";write("lang",lang);applyLanguage();});
  applyLanguage();
