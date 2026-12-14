@@ -61,10 +61,11 @@ function start(doc,pack){
    const section=node.parentElement,key=node.dataset.premiumKey,keys=(variants[key]||[]).filter(k=>asset(k)),original=node.querySelector(":scope > .premium-photo");
    if(keys.length<2||!original)continue;
    section.classList.add("auto-banner");node.dataset.slideIndex="0";node.dataset.slideCount=String(keys.length);node.dataset.autoRotate="true";
-   const control=doc.createElement("button");control.type="button";control.className="banner-auto-pause";section.append(control);
-   const s={node,section,keys,current:original,index:0,paused:false,busy:false,last:Date.now(),control};
-   const update=()=>{control.textContent=s.paused?"▶":"Ⅱ";control.setAttribute("aria-label",s.paused?"Resume automatic image rotation":"Pause automatic image rotation");control.setAttribute("aria-pressed",String(s.paused));control.hidden=reduce.matches;};
-   control.addEventListener("click",()=>{s.paused=!s.paused;s.last=Date.now();update();});s.update=update;update();states.push(s);
+   node.dataset.intervalMs="2000";
+   const s={node,section,keys,current:original,index:0,busy:false,last:Date.now(),hover:false};
+   section.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")s.hover=true;});
+   section.addEventListener("pointerleave",()=>{s.hover=false;s.last=Date.now();});
+   states.push(s);
   }
   async function advance(s){
    if(s.busy)return;s.busy=true;
@@ -72,21 +73,22 @@ function start(doc,pack){
    im.className="premium-photo premium-cover banner-slide";im.dataset.imageKey=s.keys[i];im.alt="KITSUNE campaign — AI concept";im.width=a.width;im.height=a.height;im.decoding="async";im.style.opacity="0";im.setAttribute("aria-hidden","true");im.src=a.src;
    try{
     await im.decode();
-    if(doc.hidden||reduce.matches||s.paused||!s.node.isConnected){s.busy=false;return;}
+    if(doc.hidden||reduce.matches||!s.node.isConnected){s.busy=false;return;}
     const old=s.current;s.node.append(im);s.node.classList.add("premium-ready");s.index=i;s.current=im;s.node.dataset.slideIndex=String(i);s.last=Date.now();
     // Leave the old image fully opaque until the incoming image has faded over it.
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{im.style.opacity="1";im.removeAttribute("aria-hidden");old.setAttribute("aria-hidden","true");setTimeout(()=>{old.remove();s.busy=false;},650);}));
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{im.style.opacity="1";im.removeAttribute("aria-hidden");old.setAttribute("aria-hidden","true");setTimeout(()=>{old.remove();s.busy=false;},430);}));
    }catch{s.busy=false;s.last=Date.now();}
   }
-  reduce.addEventListener?.("change",()=>states.forEach(s=>{s.update();s.last=Date.now();}));
+  reduce.addEventListener?.("change",()=>states.forEach(s=>{s.last=Date.now();}));
   doc.addEventListener("visibilitychange",()=>states.forEach(s=>s.last=Date.now()));
   setInterval(()=>{
    if(doc.hidden||reduce.matches||doc.querySelector("dialog[open]"))return;
    for(const s of states){const r=s.section.getBoundingClientRect(),seen=r.bottom>0&&r.top<innerHeight;
     if(!seen){s.last=Date.now();continue;}
-    if(!s.paused&&!s.busy&&Date.now()-s.last>=5000)advance(s);
+    if(s.hover||s.section.contains(doc.activeElement)){s.last=Date.now();continue;}
+    if(!s.busy&&Date.now()-s.last>=2000)advance(s);
    }
-  },250);
+  },100);
  }
  let queued=false;const queue=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;scan();});};
  scan();setupBanners();new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&!n.classList.contains("premium-photo"))))queue();}).observe(doc.body,{childList:true,subtree:true});

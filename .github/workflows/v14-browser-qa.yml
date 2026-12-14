@@ -1,4 +1,4 @@
-name: KITSUNE V2.0.3 identity QA
+name: KITSUNE V2.0.4 responsive autoplay QA
 on:
   push:
     branches: [prototype]

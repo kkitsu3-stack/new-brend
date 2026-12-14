@@ -131,6 +131,6 @@ if(typeof document!=="undefined")boot();
 if(typeof module!=="undefined")module.exports={sanitizeCart,totals,remaining,passport,validPrice,normalizePrices,applyPrices,sanitizeWishlist,toggleWishlist,addCartItems,sizesFor,matchesProduct,catalog,browseProducts,groupProducts};
 
 /* V1.1 optional premium image bundle; existing media remains the fallback. */
-if(typeof document!=="undefined"){const premiumScript=document.createElement("script");premiumScript.src="assets/premium-runtime.js?v=2.0.2";premiumScript.defer=true;document.head.append(premiumScript);}
+if(typeof document!=="undefined"){const premiumScript=document.createElement("script");premiumScript.src="assets/premium-runtime.js?v=2.0.4";premiumScript.defer=true;document.head.append(premiumScript);}
 
-if(typeof document!=="undefined"){const s=document.createElement("script");s.src="rails.js?v=2.0.2";s.defer=true;document.head.append(s);}
+if(typeof document!=="undefined"){const s=document.createElement("script");s.src="rails.js?v=2.0.4";s.defer=true;document.head.append(s);}
