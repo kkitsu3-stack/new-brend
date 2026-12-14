@@ -1,9 +1,3 @@
-# KITSUNE — Prototype 0.4
+# KITSUNE — Prototype 0.5
 
-Visual identity update on the prototype branch. Seven standalone pages, no live sales, secure admin, payments or paid dependencies.
-
-- Local AI-generated campaign and three garment concepts replace Unsplash stock references and flat SVG garment art.
-- `assets/visual-atlas.webp` is a compact 512×512 prototype atlas: campaign (top-left), shadow hoodie (top-right), ash hoodie (bottom-left), ivory tee (bottom-right). Each crop is 256×256; high-resolution independent photography is required for a final commercial release.
-- The approved `assets/classic-orange.svg` is unchanged, reused as a placement overlay, not a manufactured embroidery sample.
-- Models, garments and embroidery placement are concepts only; real garments, production materials and actual model photography are unverified.
-- Cart, MN/EN, demo membership, drop, passport and local demo admin pricing remain. Run `node --test tests/app.test.cjs` on Node 18+. Main remains reserved for approval.
+Premium shopping update: three standalone product detail pages, image enlargement, size and quantity selection, local wishlist, related products, and sample size charts. Existing seven pages and Classic Orange asset remain. Cart, wishlist, demo admin pricing, language, club data use browser local storage. AI imagery and illustrative size measurements are not actual product photos or verified measurements. No payments, stock, orders, secure admin, or shipping. Fabric, care and production details remain unconfirmed. No paid dependencies. Run `node --test tests/app.test.cjs`. Main reserved for approved release.

@@ -5,6 +5,9 @@ function validPrice(value){return typeof value==="number"&&Number.isSafeInteger(
 function normalizePrices(input){return Object.fromEntries(Object.entries(basePrices).map(([id,price])=>[id,validPrice(input?.[id])?input[id]:price]));}
 function applyPrices(input){const next=normalizePrices(input);for(const p of catalog)p.price=next[p.id];return next;}
 const sizes=["S","M","L","XL","XXL"];
+function sanitizeWishlist(input){return Array.isArray(input)?[...new Set(input.filter(id=>typeof id==="string"&&catalog.some(p=>p.id===id)))]:[];}
+function toggleWishlist(input,id){const list=sanitizeWishlist(input);if(!catalog.some(p=>p.id===id))return list;return list.includes(id)?list.filter(x=>x!==id):[...list,id];}
+function addCartItems(input,id,size,qty){const rows=sanitizeCart(input);if(!catalog.some(p=>p.id===id)||!sizes.includes(size)||!Number.isInteger(qty)||qty<1||qty>10)return {rows,added:0};const count=rows.find(r=>r.id===id&&r.size===size)?.qty??0;const added=Math.min(qty,10-count);return {rows:added?sanitizeCart([...rows,{id,size,qty:added}]):rows,added};}
 function sanitizeCart(input){
  if(!Array.isArray(input))return [];
  const result=[];
@@ -28,26 +31,39 @@ function boot(){
  const tr=(mn,en)=>lang==="en"?en:mn;
  const money=n=>new Intl.NumberFormat(lang==="en"?"en-US":"mn-MN").format(n)+" ₮";
  applyPrices(read("prices",null));
- let cart=sanitizeCart(read("cart",[])), filter="all", toastTimer, timerId, timerState="idle", passportState=null;
+ let cart=sanitizeCart(read("cart",[])), wishlist=sanitizeWishlist(read("wishlist",[])), selectedSize=null, filter="all", toastTimer, timerId, timerState="idle", passportState=null;
  const make=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e;};
  const art=p=>`<div class="atlas-frame atlas-${p.id}"><img class="atlas-image" src="assets/visual-atlas.webp" alt="${p.name} — AI-generated garment concept" width="512" height="512" loading="lazy"><img class="garment-emblem" src="assets/classic-orange.svg" alt="Classic Orange logo placement concept" width="84" height="74" loading="lazy"></div>`;
  function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),2200);}
  function save(){write("cart",cart);renderBag();}
+ function refreshWishlist(){if($("wish-count"))$("wish-count").textContent=String(wishlist.length);}
+ function wishText(p){return wishlist.includes(p.id)?tr("♥ Хадгалсан","♥ Saved"):tr("♡ Хадгалах","♡ Save");}
+ function changeWish(p){wishlist=toggleWishlist(wishlist,p.id);write("wishlist",wishlist);refreshWishlist();renderProducts();renderDetail();toast(wishlist.includes(p.id)?tr("Хадгаллаа","Saved to wishlist"):tr("Хадгалснаас хаслаа","Removed from wishlist"));}
  function renderProducts(){
   const grid=$("products");if(!grid)return;grid.replaceChildren();
-  for(const p of catalog.filter(p=>filter==="all"||p.category===filter)){
-   const card=make("article",undefined,"product"),img=make("div",undefined,"product-art");img.innerHTML=art(p);
-   const body=make("div",undefined,"product-body"),name=make("h3",p.name),desc=make("p",lang==="mn"?({shadow:"Обсидиан · Сул загварын хүүдий",ash:"Саарал · Сул загварын хүүдий",form:"Цайвар · Зузаан футболк"}[p.id]):p.desc),price=make("strong",money(p.price)+" · DEMO");
-   const label=make("label",tr("Размер","Size"));label.htmlFor="size-"+p.id;
-   const select=make("select");select.id=label.htmlFor;
-   for(const size of sizes){const o=make("option",size);o.value=size;select.append(o);}
-   const add=make("button",tr("САГСАНД НЭМЭХ ↗","ADD TO BAG ↗"),"button");add.type="button";add.addEventListener("click",()=>{
-    const found=cart.find(x=>x.id===p.id&&x.size===select.value);
-    if(found&&found.qty>=10){toast(tr("Туршилтын дээд хэмжээ: 10","Demo limit: 10"));return;}
-    cart=sanitizeCart([...cart,{id:p.id,size:select.value,qty:1}]);save();toast(tr("Сагсанд нэмлээ","Added to bag"));
-   });
-   if(grid.dataset.homePreview==="true"){const visit=make("a",tr("Коллекц үзэх ↗","Explore collection ↗"),"text-link");visit.href="shop.html";body.append(name,desc,visit);}else{body.append(name,desc,price,label,select,add);}card.append(img,body);grid.append(card);
+  const list=catalog.filter(p=>(filter==="all"||p.category===filter)&& (grid.dataset.wishlist!=="true"||wishlist.includes(p.id)));
+  if($("wishlist-empty"))$("wishlist-empty").hidden=list.length>0;
+  for(const p of list){
+   const card=make("article",undefined,"product"),img=make("a",undefined,"product-art");img.href=p.id+".html";img.setAttribute("aria-label",p.name);img.innerHTML=art(p);
+   const body=make("div",undefined,"product-body"),name=make("h3"),nameLink=make("a",p.name);nameLink.href=p.id+".html";name.append(nameLink);
+   const desc=make("p",lang==="mn"?({shadow:"Хар · Сул загварын хүүдий",ash:"Саарал · Сул загварын хүүдий",form:"Крем · Сул загварын футболк"}[p.id]):p.desc),price=make("strong",money(p.price)+" · DEMO");
+   const visit=make("a",tr("Дэлгэрэнгүй ↗","View piece ↗"),"text-link");visit.href=p.id+".html";
+   const wish=make("button",wishText(p),"product-wish");wish.type="button";wish.setAttribute("aria-label",p.name+" "+wishText(p));wish.setAttribute("aria-pressed",String(wishlist.includes(p.id)));wish.addEventListener("click",()=>changeWish(p));
+   const action=make("div",undefined,"product-links");action.append(visit,wish);
+   body.append(name,desc,price,action);card.append(img,body);grid.append(card);
   }
+ }
+ function renderDetail(){const root=$("product-detail");if(!root)return;const p=catalog.find(x=>x.id===root.dataset.productId);if(!p)return;
+ $("detail-price").textContent=money(p.price)+" · DEMO";$("detail-add").disabled=!selectedSize;
+ for(const btn of document.querySelectorAll("[data-size]"))btn.setAttribute("aria-pressed",String(btn.dataset.size===selectedSize));
+ $("detail-wish").textContent=wishText(p);$("detail-wish").setAttribute("aria-pressed",String(wishlist.includes(p.id)));
+ }
+ const detailProduct=catalog.find(p=>p.id===$("product-detail")?.dataset.productId);
+ if(detailProduct){
+ for(const btn of document.querySelectorAll("[data-size]"))btn.addEventListener("click",()=>{selectedSize=sizes.includes(btn.dataset.size)?btn.dataset.size:null;renderDetail();$("detail-status").textContent="";});
+ $("detail-add").addEventListener("click",()=>{const q=Number($("detail-qty").value),r=addCartItems(cart,detailProduct.id,selectedSize,q);if(!r.added){$("detail-status").textContent=tr("Размер сонгоно уу. Нэг размерын дээд хэмжээ 10.","Select a size. Limit: 10 per size.");return;}cart=r.rows;save();$("detail-status").textContent=r.added<q?tr("Дээд хэмжээнд тохируулан нэмлээ.","Added up to the per-size limit."):tr("Сагсанд нэмлээ.","Added to bag.");toast($("detail-status").textContent);});
+ $("detail-wish").addEventListener("click",()=>changeWish(detailProduct));
+ $("zoom-open").addEventListener("click",()=>{if(!$("zoom-dialog").open)$("zoom-dialog").showModal()});$("zoom-close").addEventListener("click",()=>$("zoom-dialog").close());
  }
  function renderBag(){
   const t=totals(cart),items=$("bag-items");$("bag-count").textContent=String(t.qty);$("bag-total").textContent=tr("Нийт: ","Total: ")+money(t.amount)+" · DEMO";items.replaceChildren();
@@ -82,9 +98,9 @@ function boot(){
  if($("admin-form"))adminFields();
  $("admin-form")?.addEventListener("submit",e=>{e.preventDefault();const values=Object.fromEntries(catalog.map(p=>[p.id,Number(priceField(p.id).value)]));if(!Object.values(values).every(validPrice)){$("admin-status").textContent=tr("Үнэ 1,000–10,000,000 ₮ хооронд бүхэл тоо байна.","Enter whole prices between 1,000 and 10,000,000 MNT.");return;}write("prices",applyPrices(values));renderProducts();renderBag();$("admin-status").textContent=tr("Энэ төхөөрөмжид хадгаллаа.","Saved on this device.");});
  $("admin-reset")?.addEventListener("click",()=>{write("prices",applyPrices(null));adminFields();renderProducts();renderBag();$("admin-status").textContent=tr("Анхны жишээ үнийг сэргээсэн.","Default demo prices restored.");});
- function applyLanguage(){document.documentElement.lang=lang;for(const el of document.querySelectorAll("[data-mn][data-en]"))el.textContent=el.dataset[lang];$("lang-toggle").textContent=lang==="mn"?"EN":"MN";$("lang-toggle").setAttribute("aria-label",tr("Switch to English","Монгол хэл рүү шилжих"));renderProducts();renderBag();memberView();timerLabel();passportView();}
+ function applyLanguage(){document.documentElement.lang=lang;for(const el of document.querySelectorAll("[data-mn][data-en]"))el.textContent=el.dataset[lang];$("lang-toggle").textContent=lang==="mn"?"EN":"MN";$("lang-toggle").setAttribute("aria-label",tr("Switch to English","Монгол хэл рүү шилжих"));renderProducts();renderBag();refreshWishlist();renderDetail();memberView();timerLabel();passportView();if($("detail-status"))$("detail-status").textContent="";}
  $("lang-toggle").addEventListener("click",()=>{lang=lang==="mn"?"en":"mn";write("lang",lang);applyLanguage();});
  applyLanguage();
 }
 if(typeof document!=="undefined")boot();
-if(typeof module!=="undefined")module.exports={sanitizeCart,totals,remaining,passport,validPrice,normalizePrices,applyPrices};
+if(typeof module!=="undefined")module.exports={sanitizeCart,totals,remaining,passport,validPrice,normalizePrices,applyPrices,sanitizeWishlist,toggleWishlist,addCartItems};
