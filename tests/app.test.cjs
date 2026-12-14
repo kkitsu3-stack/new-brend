@@ -8,7 +8,7 @@ test("passport demo code matches only the fixture",()=>{assert.equal(passport(" 
 
 const {validPrice,normalizePrices,applyPrices}=require("../app.js");
 test("price validation blocks invalid or nonnumeric values",()=>{for(const v of [NaN,Infinity,"1000",999,10000001,1000.5,null])assert.equal(validPrice(v),false);assert.equal(validPrice(1000),true);assert.equal(validPrice(10000000),true);});
-test("local demo price data is sanitized and unknown products ignored",()=>assert.deepEqual(normalizePrices({shadow:150000,ash:-1,extra:1000}),{shadow:150000,ash:129000,form:69000}));
+test("local demo price data is sanitized and unknown products ignored",()=>assert.deepEqual(normalizePrices({shadow:150000,ash:-1,extra:1000}),{shadow:150000,ash:129000,form:69000,ember:89000,noir:199000,sand:109000,"fox-cap":49000,stone:119000,mist:119000,dusk:179000}));
 test("local price overrides affect cart totals and can be reset",()=>{try{applyPrices({shadow:150000});assert.equal(totals([{id:"shadow",size:"M",qty:2}]).amount,300000)}finally{applyPrices(null)}assert.equal(totals([{id:"shadow",size:"M",qty:2}]).amount,258000);});
 
 const {sanitizeWishlist,toggleWishlist,addCartItems}=require("../app.js");
@@ -17,3 +17,9 @@ test("wishlist toggles valid items only",()=>{assert.deepEqual(toggleWishlist(["
 test("cart add validates size and quantity",()=>{assert.equal(addCartItems([],"shadow","?",1).added,0);assert.equal(addCartItems([],"shadow","M",0).added,0);assert.equal(addCartItems([],"shadow","M",1.5).added,0);assert.equal(addCartItems([],"x","M",1).added,0);});
 test("cart addition enforces quantity limit",()=>{const r=addCartItems([{id:"shadow",size:"M",qty:8}],"shadow","M",5);assert.equal(r.added,2);assert.deepEqual(r.rows,[{id:"shadow",size:"M",qty:10}]);assert.equal(addCartItems(r.rows,"shadow","M",1).added,0);});
 test("cart adds different sizes independently",()=>{const r=addCartItems([{id:"shadow",size:"M",qty:10}],"shadow","L",2);assert.equal(r.added,2);assert.equal(totals(r.rows).qty,12);});
+
+const {sizesFor,matchesProduct,catalog}=require("../app.js");
+test("ten unique studio products",()=>{assert.equal(catalog.length,10);assert.equal(new Set(catalog.map(p=>p.id)).size,10);});
+test("cap uses one-size only",()=>{assert.deepEqual(sizesFor("fox-cap"),["ONE SIZE"]);assert.equal(addCartItems([],"fox-cap","M",1).added,0);assert.equal(addCartItems([],"fox-cap","ONE SIZE",2).added,2);});
+test("audience and category filters combine",()=>{assert.equal(catalog.filter(p=>matchesProduct(p,"outerwear","women")).length,1);assert.equal(catalog.filter(p=>matchesProduct(p,"hoodie","men")).length,2);assert.equal(catalog.filter(p=>matchesProduct(p,"hoodie","women")).length,3);});
+test("new products persist in wishlist and bag",()=>{assert.deepEqual(toggleWishlist([],"stone"),["stone"]);assert.equal(totals(addCartItems([],"noir","L",2).rows).amount,398000);});
