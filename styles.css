@@ -265,11 +265,16 @@ html.motion-modal-open body,html.motion-menu-open body{overscroll-behavior:none}
 .ref-banner-image>.premium-photo,.video-campaign-media>.premium-photo,.atlas-frame>.premium-photo,.studio-tile>.premium-photo{visibility:hidden;position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;object-position:center center}
 .premium-ready>.premium-photo{visibility:visible}
 .studio-tile.premium-ready>.premium-photo.premium-model,.product-art .premium-ready>.premium-photo.premium-model{object-fit:contain!important;object-position:center top!important;background:#e9e6e1}
-.video-campaign-media.premium-ready>.premium-photo{object-fit:contain!important;object-position:center top!important;background:#242321}
-.ref-banner-image.premium-ready>.premium-photo{object-fit:contain!important;object-position:center top!important;background:#242321}
+.video-campaign-media.premium-ready>.premium-photo{object-fit:cover!important;object-position:center 35%!important;background:#242321}
+.ref-banner-image.premium-ready>.premium-photo{object-fit:cover!important;object-position:center center!important;background:#242321}
 .premium-sketch-pending{visibility:hidden}
 .kitsune-thread-defs{position:absolute;width:0;height:0;pointer-events:none;overflow:hidden}
 .site-header .ref-icon svg,.site-header .menu-toggle svg,.site-header .bag-trigger svg,.video-bookmark svg,.video-grid-controls svg,.filter-toolbar svg,.accuracy-search-icon svg,.detail-wish svg,.product-wish svg{filter:url(#kitsune-thread-icon);stroke-linecap:round;stroke-linejoin:round}
 .site-header .wordmark.brand-lockup img{filter:drop-shadow(0 .35px .35px #0005)}
 /* No forced pixelation/upscaling effect: original WebP is used, with uncropped model framing. */
 .premium-photo,.studio-sketch{image-rendering:auto}
+
+/* V1.5.2: full-bleed campaign banners, separate from uncropped catalogue model photos. */
+.ref-primary .ref-banner-image.premium-ready>.premium-photo{object-position:center 28%!important}
+.reference-home .site-header .brand-word{color:inherit;text-shadow:0 1px 4px #0009}
+.reference-home .site-header:not(.motion-menu-open) .brand-word{color:#fff}
