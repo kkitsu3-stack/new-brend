@@ -1,1 +1,2 @@
 const test=require("node:test");const assert=require("node:assert/strict");const {validGalleryView}=require("../gallery.js");test("gallery validates view",()=>{for(const v of ["front","back","side","detail"])assert.equal(validGalleryView(v),v);assert.equal(validGalleryView("unknown"),"front");});
+const {galleryStep}=require("../gallery.js");test("gallery swipe wraps",()=>{assert.equal(galleryStep("front",-1),"detail");assert.equal(galleryStep("detail",1),"front");assert.equal(galleryStep("back",1),"side");});
