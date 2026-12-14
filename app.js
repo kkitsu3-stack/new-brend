@@ -119,3 +119,6 @@ function boot(){
 }
 if(typeof document!=="undefined")boot();
 if(typeof module!=="undefined")module.exports={sanitizeCart,totals,remaining,passport,validPrice,normalizePrices,applyPrices,sanitizeWishlist,toggleWishlist,addCartItems,sizesFor,matchesProduct,catalog,browseProducts};
+
+/* V1.1 optional premium image bundle; existing media remains the fallback. */
+if(typeof document!=="undefined"){const premiumScript=document.createElement("script");premiumScript.src="assets/premium-runtime.js";premiumScript.defer=true;document.head.append(premiumScript);}

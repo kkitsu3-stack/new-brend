@@ -1,0 +1,45 @@
+"use strict";
+(function(){
+const ids=["shadow","ash","form","ember","noir","sand","fox-cap","stone","mist","dusk"];
+function assetIdForTile(x,y){const col=-parseFloat(x)/100,row=-parseFloat(y)/100;const i=row*4+col;return Number.isInteger(col)&&Number.isInteger(row)&&col>=0&&col<4&&row>=0?ids[i]||null:null;}
+function start(doc,pack){
+ if(!pack||!Object.keys(pack).length)return;
+ const valid=k=>pack[k]&&typeof pack[k].src==="string"&&pack[k].src.startsWith("data:image/webp;base64,")&&Number.isFinite(pack[k].width)&&Number.isFinite(pack[k].height);
+ const pageId=doc.getElementById("product-detail")?.dataset.productId;
+ function photo(node,key,cover=false){
+  if(!node||!valid(key)||node.dataset.premiumKey===key)return;
+  const a=pack[key],old=node.querySelector(":scope > .premium-photo");
+  node.dataset.premiumKey=key;const im=doc.createElement("img");im.className="premium-photo"+(cover?" premium-cover":"");im.alt=(key.startsWith("campaign-")?"KITSUNE campaign":key.replace(/-/g," "))+" — AI concept";im.width=a.width;im.height=a.height;im.decoding="async";im.loading=node.closest(".ref-primary")?"eager":"lazy";
+  im.addEventListener("error",()=>{if(node.dataset.premiumKey===key){delete node.dataset.premiumKey;node.classList.remove("premium-ready");im.remove();}});
+  if(old)old.remove();im.src=a.src;node.append(im);node.classList.add("premium-ready");
+ }
+ function scan(){
+  const banners=[...doc.querySelectorAll(".ref-banner-image")];banners.forEach((el,i)=>photo(el,["campaign-primary","campaign-secondary"][i],true));
+  [...doc.querySelectorAll(".video-campaign-media")].forEach((el,i)=>photo(el,["campaign-collection","campaign-signature","campaign-new","campaign-essentials"][i],true));
+  for(const el of doc.querySelectorAll(".studio-tile")){
+   if(el.closest(".ref-banner-image,.video-campaign-media"))continue;
+   const link=el.closest("a[href$='.html']"),name=link?.getAttribute("href")?.split("/").pop()?.replace(/\.html$/,"");
+   const raw=assetIdForTile(el.style.getPropertyValue("--tile-x"),el.style.getPropertyValue("--tile-y"));
+   const isModel=!!doc.getElementById("shop-model")?.checked&&!!el.closest(".product-art")&&ids.includes(name);
+   const key=isModel?name+"-model":raw?raw+"-front":el.style.getPropertyValue("--tile-x").trim()==="-200%"&&el.style.getPropertyValue("--tile-y").trim()==="-200%"?"noir-model":el.style.getPropertyValue("--tile-x").trim()==="-300%"&&el.style.getPropertyValue("--tile-y").trim()==="-200%"?"mist-model":null;
+   if(key&&valid(key))photo(el,key,isModel||key.endsWith("-model"));
+   if(isModel&&valid(key))el.closest(".product-art")?.querySelector(".model-concept-label")?.remove();
+  }
+  if(pageId&&ids.includes(pageId)){
+   for(const el of doc.querySelectorAll("[data-gallery-main],[data-gallery-zoom],[data-gallery-view]")){
+    const view=el.dataset.galleryMain||el.dataset.galleryZoom||el.dataset.galleryView;
+    if(view!=="back"&&view!=="side")continue;
+    const img=el.querySelector("img.studio-sketch"),key=pageId+"-"+view;
+    if(img&&valid(key)&&img.dataset.premiumKey!==key){const a=pack[key];img.dataset.premiumKey=key;img.src=a.src;img.width=a.width;img.height=a.height;img.alt=pageId+" "+view+" — AI concept";}
+   }
+   for(const e of doc.querySelectorAll(".detail-media .detail-muted [data-mn][data-en]")){e.dataset.mn="AI концепц зураг. Байхгүй хажуугийн дүрслэл нь вектор зураглал. Бодит үйлдвэрлэлийн дээж биш.";e.dataset.en="AI concept imagery. Missing side views remain vector studies. Not verified production samples.";e.textContent=e.dataset[doc.documentElement.lang==="en"?"en":"mn"];}
+  }
+  const note=doc.getElementById("model-note")?.querySelector("[data-mn][data-en]");if(note){note.dataset.mn="Бүтээгдэхүүн тус бүрийн AI моделийн концепц. Бодит өмсгөл баталгаажаагүй.";note.dataset.en="AI model concept for each piece. Not verified fit photography.";note.textContent=note.dataset[doc.documentElement.lang==="en"?"en":"mn"];}
+ }
+ let queued=false;const queue=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;scan();});};
+ scan();new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&!n.classList.contains("premium-photo"))))queue();}).observe(doc.body,{childList:true,subtree:true});
+ doc.getElementById("shop-model")?.addEventListener("change",queue);doc.documentElement.dataset.premiumAssets="ready";
+}
+if(typeof module!=="undefined")module.exports={assetIdForTile};
+if(typeof document!=="undefined"){const script=document.createElement("script");script.src="assets/premium-images.js";script.onload=()=>start(document,window.KITSUNE_PREMIUM);document.head.append(script);}
+})();
