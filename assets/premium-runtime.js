@@ -37,7 +37,7 @@ function start(doc,pack){
     const view=el.dataset.galleryMain||el.dataset.galleryZoom||el.dataset.galleryView;
     if(view!=="back"&&view!=="side")continue;
     const img=el.querySelector("img.studio-sketch"),key=pageId+"-"+view;
-    if(img&&valid(key)&&img.dataset.premiumKey!==key){const a=pack[key];img.dataset.premiumKey=key;img.src=a.src;img.width=a.width;img.height=a.height;img.alt=pageId+" "+view+" — AI concept";}
+    if(img&&valid(key)&&img.dataset.premiumKey!==key){const a=pack[key],probe=doc.createElement("img");img.dataset.premiumKey=key;probe.onload=()=>{img.src=a.src;img.width=a.width;img.height=a.height;img.alt=pageId+" "+view+" — AI concept";};probe.onerror=()=>{img.dataset.premiumKey=key;};probe.src=a.src;}
    }
    for(const e of doc.querySelectorAll(".detail-media .detail-muted [data-mn][data-en]")){e.dataset.mn="AI концепц зураг. Байхгүй хажуугийн дүрслэл нь вектор зураглал. Бодит үйлдвэрлэлийн дээж биш.";e.dataset.en="AI concept imagery. Missing side views remain vector studies. Not verified production samples.";e.textContent=e.dataset[doc.documentElement.lang==="en"?"en":"mn"];}
   }

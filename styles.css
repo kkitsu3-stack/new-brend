@@ -253,3 +253,7 @@ html.motion-modal-open body,html.motion-menu-open body{overscroll-behavior:none}
  #bag[open],#global-search[open],#filter-dialog[open],#zoom-dialog[open],#look-dialog[open],.mobile-menu:not([hidden]),.shop-mega[open] .shop-mega-panel,.motion-gallery-in,.store-quick:not([hidden]){animation:none!important}
  #bag[open]::backdrop,#global-search[open]::backdrop,#filter-dialog[open]::backdrop,::view-transition-old(root),::view-transition-new(root){animation:none!important}
 }
+
+/* V1.4: keep close animation off the next opening; avoid horizontal overflow on narrow screens. */
+.unified-header .ref-left,.unified-header .ref-right,.filter-toolbar>*{min-width:0}.reference-home .ref-banner-copy{box-sizing:border-box}.video-gateway .ref-banner-actions a{min-width:0;white-space:nowrap}.video-grid-controls{min-width:0}.detail-copy .accuracy-product-heading h1{overflow-wrap:anywhere}.detail-copy .accuracy-product-heading #detail-price{flex-shrink:0}#bag,#filter-dialog,#global-search{box-sizing:border-box} .premium-ready>.premium-photo:not([src]){visibility:hidden}
+@media(max-width:350px){.video-gateway .ref-banner-actions{gap:8px}.video-gateway .ref-banner-actions a{padding-inline:8px;font-size:10px}.filter-toolbar{grid-template-columns:minmax(0,1fr) minmax(0,.7fr) minmax(0,1.3fr)}.filter-toolbar button#filter-open{font-size:10px;gap:3px}.filter-toolbar button#filter-open svg{flex-shrink:0}.unified-header .ref-icon{min-width:24px}}

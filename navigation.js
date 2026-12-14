@@ -23,7 +23,7 @@ function motionBoot(doc,win){
   dialog.dispatchEvent(new win.Event("kitsune:beforeclose"));
   const zoom=dialog.id==="zoom-dialog"||dialog.id==="look-dialog";
   const cfg=settings(),duration=zoom?cfg.zoom:cfg.panel;
-  const finish=()=>{if(states.get(dialog)!==s||!dialog.open)return;s.animation=null;dialog.close();};
+  const finish=()=>{if(states.get(dialog)!==s||!dialog.open)return;const animation=s.animation;s.animation=null;dialog.close();animation?.cancel();};
   if(!duration||typeof dialog.animate!=="function"){finish();return;}
   try{
    const frames=zoom?[{opacity:1},{opacity:0}]:[{transform:"translateX(0)"},{transform:cfg.slide}];

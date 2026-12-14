@@ -22,6 +22,7 @@ function galleryBoot(doc){
  }
  buttons.forEach(b=>b.addEventListener("click",()=>set(b.dataset.galleryView,true)));
  photo.addEventListener("touchstart",e=>{start=e.touches.length===1;suppressUntil=0;if(start){x=e.touches[0].clientX;y=e.touches[0].clientY;}},{passive:true});
+ photo.addEventListener("pointerdown",()=>{suppressUntil=0;},{passive:true});
  photo.addEventListener("touchcancel",()=>{start=false;suppressUntil=0;},{passive:true});
  photo.addEventListener("touchend",e=>{if(!start||!e.changedTouches.length)return;start=false;const t=e.changedTouches[0],delta=gallerySwipe(t.clientX-x,t.clientY-y);if(delta){suppressUntil=Date.now()+400;set(galleryStep(current,delta),true);}},{passive:true});
  photo.addEventListener("click",e=>{if(e.detail!==0&&Date.now()<suppressUntil){e.stopImmediatePropagation();e.preventDefault();suppressUntil=0;}},true);
