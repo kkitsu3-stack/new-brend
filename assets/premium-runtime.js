@@ -9,9 +9,9 @@ function start(doc,pack){
  function photo(node,key,cover=false){
   if(!node||!valid(key)||node.dataset.premiumKey===key)return;
   const a=pack[key],old=node.querySelector(":scope > .premium-photo");
-  node.dataset.premiumKey=key;const im=doc.createElement("img");im.className="premium-photo"+(cover?" premium-cover":"");im.alt=(key.startsWith("campaign-")?"KITSUNE campaign":key.replace(/-/g," "))+" — AI concept";im.width=a.width;im.height=a.height;im.decoding="async";im.loading=node.closest(".ref-primary,.drop-visual,.look-cover-image,.video-campaign:first-child")?"eager":"lazy";if(im.loading==="eager")im.fetchPriority="high";
-  im.addEventListener("error",()=>{if(node.dataset.premiumKey===key){delete node.dataset.premiumKey;node.classList.remove("premium-ready");im.remove();}});
-  im.addEventListener("load",()=>{if(node.dataset.premiumKey!==key){im.remove();return;}if(old&&old!==im)old.remove();node.classList.add("premium-ready");});
+  node.dataset.premiumKey=key;const im=doc.createElement("img");im.className="premium-photo"+(cover?" premium-cover":"")+(key.endsWith("-model")?" premium-model":"");im.dataset.imageKey=key;im.alt=(key.startsWith("campaign-")?"KITSUNE campaign":key.replace(/-/g," "))+" — AI concept";im.width=a.width;im.height=a.height;im.decoding="async";im.loading=node.closest(".ref-primary,.drop-visual,.look-cover-image,.video-campaign:first-child")?"eager":"lazy";if(im.loading==="eager")im.fetchPriority="high";
+  im.addEventListener("error",()=>{if(node.dataset.premiumKey===key){node.classList.remove("premium-ready");node.classList.add("premium-unavailable");im.remove();}});
+  im.addEventListener("load",()=>{if(node.dataset.premiumKey!==key){im.remove();return;}if(old&&old!==im)old.remove();node.classList.remove("premium-unavailable");node.classList.add("premium-ready");});
   node.append(im);im.src=a.src;if(im.complete&&im.naturalWidth>0){if(old&&old!==im)old.remove();node.classList.add("premium-ready");}
  }
  function scan(){
@@ -29,7 +29,7 @@ function start(doc,pack){
    const raw=assetIdForTile(el.style.getPropertyValue("--tile-x"),el.style.getPropertyValue("--tile-y"));
    const isModel=!!doc.getElementById("shop-model")?.checked&&!!el.closest(".product-art")&&ids.includes(name);
    const key=isModel?name+"-model":raw?raw+"-front":el.style.getPropertyValue("--tile-x").trim()==="-200%"&&el.style.getPropertyValue("--tile-y").trim()==="-200%"?"noir-model":el.style.getPropertyValue("--tile-x").trim()==="-300%"&&el.style.getPropertyValue("--tile-y").trim()==="-200%"?"mist-model":null;
-   if(key&&valid(key))photo(el,key,isModel||key.endsWith("-model"));
+   if(key&&valid(key))photo(el,key,false);
    if(isModel&&valid(key))el.closest(".product-art")?.querySelector(".model-concept-label")?.remove();
   }
   if(pageId&&ids.includes(pageId)){
@@ -37,7 +37,7 @@ function start(doc,pack){
     const view=el.dataset.galleryMain||el.dataset.galleryZoom||el.dataset.galleryView;
     if(view!=="back"&&view!=="side")continue;
     const img=el.querySelector("img.studio-sketch"),key=pageId+"-"+view;
-    if(img&&valid(key)&&img.dataset.premiumKey!==key){const a=pack[key],probe=doc.createElement("img");img.dataset.premiumKey=key;probe.onload=()=>{img.src=a.src;img.width=a.width;img.height=a.height;img.alt=pageId+" "+view+" — AI concept";};probe.onerror=()=>{img.dataset.premiumKey=key;};probe.src=a.src;}
+    if(img&&valid(key)&&img.dataset.premiumKey!==key){const a=pack[key],probe=doc.createElement("img");img.dataset.premiumKey=key;img.classList.add("premium-sketch-pending");probe.onload=()=>{img.src=a.src;img.width=a.width;img.height=a.height;img.alt=pageId+" "+view+" — AI concept";img.classList.remove("premium-sketch-pending");};probe.onerror=()=>{img.classList.remove("premium-sketch-pending");};probe.src=a.src;}
    }
    for(const e of doc.querySelectorAll(".detail-media .detail-muted [data-mn][data-en]")){e.dataset.mn="AI концепц зураг. Байхгүй хажуугийн дүрслэл нь вектор зураглал. Бодит үйлдвэрлэлийн дээж биш.";e.dataset.en="AI concept imagery. Missing side views remain vector studies. Not verified production samples.";e.textContent=e.dataset[doc.documentElement.lang==="en"?"en":"mn"];}
   }
@@ -48,5 +48,5 @@ function start(doc,pack){
  doc.getElementById("shop-model")?.addEventListener("change",queue);doc.documentElement.dataset.premiumAssets="ready";
 }
 if(typeof module!=="undefined")module.exports={assetIdForTile};
-if(typeof document!=="undefined"){const script=document.createElement("script");script.src="assets/premium-images.js?v=1.1.1";script.onload=()=>start(document,window.KITSUNE_PREMIUM);document.head.append(script);}
+if(typeof document!=="undefined"){const script=document.createElement("script");script.src="assets/premium-images.js?v=1.1.1";script.onload=()=>start(document,window.KITSUNE_PREMIUM);script.onerror=()=>{document.documentElement.dataset.premiumAssets="unavailable";};document.head.append(script);}
 })();

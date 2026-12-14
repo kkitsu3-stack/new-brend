@@ -1,8 +1,8 @@
-name: KITSUNE V1.5 final QA
+name: KITSUNE V1.5.1 media QA
 on:
   push:
     branches: [prototype]
-    paths: ['.github/workflows/v14-browser-qa.yml', 'tests/browser-check.cjs', 'tests/final-verification.cjs']
+    paths: ['.github/workflows/v14-browser-qa.yml', 'tests/browser-check.cjs', 'tests/final-verification.cjs', 'tests/media-guard.cjs']
 permissions:
   contents: read
 jobs:
@@ -21,6 +21,8 @@ jobs:
           npx playwright install --with-deps chromium webkit
       - name: All 20 pages and browser interaction checks
         run: node tests/browser-check.cjs
+      - name: Cold first paint and model framing
+        run: node tests/media-guard.cjs
       - name: Visual evidence and local performance audit
         run: node tests/final-verification.cjs
       - name: Save visual evidence
