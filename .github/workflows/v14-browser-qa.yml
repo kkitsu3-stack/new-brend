@@ -1,8 +1,8 @@
-name: KITSUNE V1.5.6 ORIGIN photography QA
+name: KITSUNE V2.0 regression QA
 on:
   push:
     branches: [prototype]
-    paths: ['.github/workflows/v14-browser-qa.yml', 'tests/browser-check.cjs', 'tests/final-verification.cjs', 'tests/media-guard.cjs']
+    paths: ['.github/workflows/v14-browser-qa.yml', 'tests/browser-check.cjs', 'tests/final-verification.cjs', 'tests/media-guard.cjs', 'tests/commerce.test.cjs', 'api/**', 'lib/**', 'database/**']
 permissions:
   contents: read
 jobs:
