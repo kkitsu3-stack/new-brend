@@ -1,0 +1,21 @@
+name: KITSUNE V1.4 browser QA
+on:
+  push:
+    branches: [prototype]
+    paths: ['.github/workflows/v14-browser-qa.yml', 'tests/browser-check.cjs']
+permissions:
+  contents: read
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Logic regression tests
+        run: node --test tests/*.test.cjs
+      - name: Install test-only browser tooling
+        run: |
+          npm install --no-save --package-lock=false playwright@1.51.1
+          npx playwright install --with-deps chromium webkit
+      - name: All 20 pages and browser interaction checks
+        run: node tests/browser-check.cjs
