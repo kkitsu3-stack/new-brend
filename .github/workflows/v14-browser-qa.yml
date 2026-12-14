@@ -1,4 +1,4 @@
-name: KITSUNE V1.5.1 media QA
+name: KITSUNE V1.5.3 embroidery QA
 on:
   push:
     branches: [prototype]

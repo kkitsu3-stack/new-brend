@@ -269,7 +269,7 @@ html.motion-modal-open body,html.motion-menu-open body{overscroll-behavior:none}
 .ref-banner-image.premium-ready>.premium-photo{object-fit:cover!important;object-position:center center!important;background:#242321}
 .premium-sketch-pending{visibility:hidden}
 .kitsune-thread-defs{position:absolute;width:0;height:0;pointer-events:none;overflow:hidden}
-.site-header .ref-icon svg,.site-header .menu-toggle svg,.site-header .bag-trigger svg,.video-bookmark svg,.video-grid-controls svg,.filter-toolbar svg,.accuracy-search-icon svg,.detail-wish svg,.product-wish svg{filter:url(#kitsune-thread-icon);stroke-linecap:round;stroke-linejoin:round}
+.site-header .ref-icon svg,.site-header .menu-toggle svg,.site-header .bag-trigger svg,.video-bookmark svg,.video-grid-controls svg,.filter-toolbar svg,.accuracy-search-icon svg,.detail-wish svg,.product-wish svg{filter:none;stroke-linecap:round;stroke-linejoin:round}
 .site-header .wordmark.brand-lockup img{filter:drop-shadow(0 .35px .35px #0005)}
 /* No forced pixelation/upscaling effect: original WebP is used, with uncropped model framing. */
 .premium-photo,.studio-sketch{image-rendering:auto}
@@ -278,3 +278,15 @@ html.motion-modal-open body,html.motion-menu-open body{overscroll-behavior:none}
 .ref-primary .ref-banner-image.premium-ready>.premium-photo{object-position:center 28%!important}
 .reference-home .site-header .brand-word{color:inherit;text-shadow:0 1px 4px #0009}
 .reference-home .site-header:not(.motion-menu-open) .brand-word{color:#fff}
+
+/* V1.5.3: crisp thread embroidery, shared icon geometry and legible brand lockup. */
+.site-header .wordmark.brand-lockup img{width:47px;height:42px;filter:none!important;image-rendering:auto}
+.site-header .brand-word{font-size:10px;font-weight:600;letter-spacing:.34em;padding-left:.34em;line-height:1.15;text-shadow:none}
+.reference-home .site-header:not(.motion-menu-open) .brand-word{color:#fff;text-shadow:0 1px 2px #000}
+.unified-header .ref-icon svg,.unified-header .menu-toggle svg,.unified-header .bag-trigger svg{width:23px;height:23px;stroke-width:1.8;filter:none!important}
+svg[data-stitched]{shape-rendering:geometricPrecision}
+.icon-stitches{pointer-events:none}
+.ref-banner-image>.premium-photo,.video-campaign-media>.premium-photo{box-sizing:border-box;min-width:0;min-height:0;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 35%!important}
+.ref-primary .ref-banner-image>.premium-photo{object-position:center 28%!important}
+@media(max-width:900px){.unified-header .wordmark.brand-lockup img{width:41px;height:37px}.unified-header .brand-word{font-size:9px}.unified-header .ref-icon svg,.unified-header .menu-toggle svg,.unified-header .bag-trigger svg{width:22px;height:22px}}
+@media(max-width:350px){.unified-header .wordmark.brand-lockup img{width:35px;height:32px}.unified-header .brand-word{font-size:8px}.unified-header .ref-icon svg,.unified-header .menu-toggle svg,.unified-header .bag-trigger svg{width:19px;height:19px}}
