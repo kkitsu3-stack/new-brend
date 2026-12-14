@@ -9,13 +9,20 @@ function start(doc,pack){
  function photo(node,key,cover=false){
   if(!node||!valid(key)||node.dataset.premiumKey===key)return;
   const a=pack[key],old=node.querySelector(":scope > .premium-photo");
-  node.dataset.premiumKey=key;const im=doc.createElement("img");im.className="premium-photo"+(cover?" premium-cover":"");im.alt=(key.startsWith("campaign-")?"KITSUNE campaign":key.replace(/-/g," "))+" — AI concept";im.width=a.width;im.height=a.height;im.decoding="async";im.loading=node.closest(".ref-primary")?"eager":"lazy";
+  node.dataset.premiumKey=key;const im=doc.createElement("img");im.className="premium-photo"+(cover?" premium-cover":"");im.alt=(key.startsWith("campaign-")?"KITSUNE campaign":key.replace(/-/g," "))+" — AI concept";im.width=a.width;im.height=a.height;im.decoding="async";im.loading=node.closest(".ref-primary,.drop-visual,.look-cover-image,.video-campaign:first-child")?"eager":"lazy";
   im.addEventListener("error",()=>{if(node.dataset.premiumKey===key){delete node.dataset.premiumKey;node.classList.remove("premium-ready");im.remove();}});
-  if(old)old.remove();im.src=a.src;node.append(im);node.classList.add("premium-ready");
+  im.addEventListener("load",()=>{if(node.dataset.premiumKey!==key){im.remove();return;}if(old&&old!==im)old.remove();node.classList.add("premium-ready");});
+  node.append(im);im.src=a.src;if(im.complete&&im.naturalWidth>0){if(old&&old!==im)old.remove();node.classList.add("premium-ready");}
  }
  function scan(){
   const banners=[...doc.querySelectorAll(".ref-banner-image")];banners.forEach((el,i)=>photo(el,["campaign-primary","campaign-secondary"][i],true));
   [...doc.querySelectorAll(".video-campaign-media")].forEach((el,i)=>photo(el,["campaign-collection","campaign-signature","campaign-new","campaign-essentials"][i],true));
+  for(const el of doc.querySelectorAll(".atlas-frame")){
+   if(el.closest(".ref-banner-image,.video-campaign-media"))continue;
+   const campaign=el.classList.contains("atlas-campaign");
+   const key=campaign?(el.closest(".drop-visual")?"campaign-collection":el.closest(".look-cover-image,.cinema-dialog")?"campaign-signature":"campaign-primary"):el.classList.contains("atlas-shadow")?"shadow-front":el.classList.contains("atlas-ash")?"ash-front":el.classList.contains("atlas-form")?"form-front":null;
+   if(key)photo(el,key,campaign);
+  }
   for(const el of doc.querySelectorAll(".studio-tile")){
    if(el.closest(".ref-banner-image,.video-campaign-media"))continue;
    const link=el.closest("a[href$='.html']"),name=link?.getAttribute("href")?.split("/").pop()?.replace(/\.html$/,"");
@@ -41,5 +48,5 @@ function start(doc,pack){
  doc.getElementById("shop-model")?.addEventListener("change",queue);doc.documentElement.dataset.premiumAssets="ready";
 }
 if(typeof module!=="undefined")module.exports={assetIdForTile};
-if(typeof document!=="undefined"){const script=document.createElement("script");script.src="assets/premium-images.js";script.onload=()=>start(document,window.KITSUNE_PREMIUM);document.head.append(script);}
+if(typeof document!=="undefined"){const script=document.createElement("script");script.src="assets/premium-images.js?v=1.1.1";script.onload=()=>start(document,window.KITSUNE_PREMIUM);document.head.append(script);}
 })();
