@@ -290,3 +290,11 @@ svg[data-stitched]{shape-rendering:geometricPrecision}
 .ref-primary .ref-banner-image>.premium-photo{object-position:center 28%!important}
 @media(max-width:900px){.unified-header .wordmark.brand-lockup img{width:41px;height:37px}.unified-header .brand-word{font-size:9px}.unified-header .ref-icon svg,.unified-header .menu-toggle svg,.unified-header .bag-trigger svg{width:22px;height:22px}}
 @media(max-width:350px){.unified-header .wordmark.brand-lockup img{width:35px;height:32px}.unified-header .brand-word{font-size:8px}.unified-header .ref-icon svg,.unified-header .menu-toggle svg,.unified-header .bag-trigger svg{width:19px;height:19px}}
+
+/* V1.5.4 raised satin embroidery: larger existing emblem and tactile thread icons. */
+.site-header .wordmark.brand-lockup img{width:55px;height:49.5px;filter:none!important}
+.site-header .wordmark.brand-lockup{gap:1px}
+.site-header .brand-word{font-weight:650;letter-spacing:.28em;padding-left:.28em}
+.unified-header .ref-icon svg,.unified-header .menu-toggle svg,.unified-header .bag-trigger svg{width:25px;height:25px;stroke-width:2.65;filter:none!important}
+@media(max-width:900px){.unified-header .wordmark.brand-lockup img{width:49px;height:44px}.unified-header .ref-icon svg,.unified-header .menu-toggle svg,.unified-header .bag-trigger svg{width:24px;height:24px}}
+@media(max-width:350px){.unified-header .wordmark.brand-lockup img{width:40px;height:36px}.unified-header .ref-icon svg,.unified-header .menu-toggle svg,.unified-header .bag-trigger svg{width:20px;height:20px}}
