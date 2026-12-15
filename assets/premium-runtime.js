@@ -32,7 +32,7 @@ function start(doc,pack){
    if(key&&valid(key))photo(el,key,false);
    if(isModel&&valid(key))el.closest(".product-art")?.querySelector(".model-concept-label")?.remove();
   }
-  if(pageId&&ids.includes(pageId)){
+  if(pageId&&ids.includes(pageId)&&!doc.getElementById("product-detail")?.dataset.redesigned){
    for(const el of doc.querySelectorAll("[data-gallery-main],[data-gallery-zoom],[data-gallery-view]")){
     const view=el.dataset.galleryMain||el.dataset.galleryZoom||el.dataset.galleryView;
     if(view!=="back"&&view!=="side")continue;
@@ -41,7 +41,7 @@ function start(doc,pack){
    }
    for(const e of doc.querySelectorAll(".detail-media .detail-muted [data-mn][data-en]")){e.dataset.mn="AI концепц зураг. Байхгүй хажуугийн дүрслэл нь вектор зураглал. Бодит үйлдвэрлэлийн дээж биш.";e.dataset.en="AI concept imagery. Missing side views remain vector studies. Not verified production samples.";e.textContent=e.dataset[doc.documentElement.lang==="en"?"en":"mn"];}
   }
-  const note=doc.getElementById("model-note")?.querySelector("[data-mn][data-en]");if(note){note.dataset.mn="Бүтээгдэхүүн тус бүрийн AI моделийн концепц. Бодит өмсгөл баталгаажаагүй.";note.dataset.en="AI model concept for each piece. Not verified fit photography.";note.textContent=note.dataset[doc.documentElement.lang==="en"?"en":"mn"];}
+  const note=doc.getElementById("model-note")?.querySelector("[data-mn][data-en]");if(note){note.dataset.mn="AI загварын болон моделийн концепц. Бодит өмсгөл баталгаажаагүй.";note.dataset.en="AI design or model concept. Not verified fit photography.";note.textContent=note.dataset[doc.documentElement.lang==="en"?"en":"mn"];}
  }
  function setupBanners(){
   const reduce=matchMedia("(prefers-reduced-motion: reduce)");
