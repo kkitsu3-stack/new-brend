@@ -84,10 +84,12 @@ function setupMeasurementGuide(p){const guide=$("size-guide");if(!guide)return;c
 function renderDetail(){const root=$("product-detail");if(!root)return;const p=catalog.find(x=>x.id===root.dataset.productId);if(!p)return;
  $("detail-price").textContent=money(p.price)+" · DEMO";$("detail-add").disabled=!selectedSize;
  for(const btn of document.querySelectorAll("[data-size]"))btn.setAttribute("aria-pressed",String(btn.dataset.size===selectedSize));
- $("detail-wish").textContent=wishText(p);$("detail-wish").setAttribute("aria-pressed",String(wishlist.includes(p.id)));
+ const wishButton=$("detail-wish"),saved=wishlist.includes(p.id),wishLabel=saved?tr("Хадгалснаас хасах","Remove from wishlist"):tr("Хадгалах","Save to wishlist");
+ wishButton.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="'+(saved?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg>';
+ wishButton.setAttribute("aria-pressed",String(saved));wishButton.setAttribute("aria-label",wishLabel);wishButton.title=wishLabel;
  const quantity=Number($("detail-qty").value)||1;
  if($("purchase-total"))$("purchase-total").textContent=money(p.price*quantity);
- if($("purchase-size-state"))$("purchase-size-state").textContent=selectedSize?tr("Сонгосон: ","Selected: ")+selectedSize:tr("Размер сонгоно уу","Choose your size");
+ if($("purchase-size-state"))$("purchase-size-state").textContent=tr("Размер","Size")+(selectedSize?" — "+selectedSize:"");
  if($("purchase-minus"))$("purchase-minus").disabled=quantity<=1;
  if($("purchase-plus"))$("purchase-plus").disabled=quantity>=10;
  const addLabel=$("detail-add").querySelector("span");if(addLabel)addLabel.textContent=selectedSize?tr("САГСАНД НЭМЭХ","ADD TO BAG"):tr("РАЗМЕР СОНГОНО УУ","SELECT A SIZE");
@@ -104,14 +106,13 @@ function renderDetail(){const root=$("product-detail");if(!root)return;const p=c
  const field=copy.querySelector(".size-field"),guide=copy.querySelector(".size-jump"),qty=$("detail-qty"),qtyLabel=copy.querySelector(".qty-label"),add=$("detail-add"),wish=$("detail-wish"),status=$("detail-status");
  if(field&&guide&&qty&&qtyLabel&&add&&wish&&status){
  const panel=make("section",undefined,"purchase-panel");panel.setAttribute("aria-label","Product purchase");field.before(panel);
- const head=make("div",undefined,"purchase-head"),legend=make("p",undefined,"purchase-kicker");legend.innerHTML='<span data-mn="ӨӨРИЙН ЗАГВАРАА СОНГО" data-en="MAKE IT YOURS">ӨӨРИЙН ЗАГВАРАА СОНГО</span>';const state=make("p",undefined,"purchase-size-state");state.id="purchase-size-state";head.append(legend,state);panel.append(head);
- panel.append(field,guide);
+ const head=make("div",undefined,"purchase-head"),state=make("p",undefined,"purchase-size-state");state.id="purchase-size-state";state.setAttribute("aria-live","polite");head.append(state,guide);panel.append(head,field);
  const summary=make("div",undefined,"purchase-summary"),qtyGroup=make("div",undefined,"purchase-quantity"),stepper=make("div",undefined,"purchase-stepper");const minus=make("button","−"),plus=make("button","+");minus.id="purchase-minus";plus.id="purchase-plus";minus.type=plus.type="button";minus.setAttribute("aria-label","Decrease quantity");plus.setAttribute("aria-label","Increase quantity");
  function changeQuantity(delta){const next=Math.max(1,Math.min(10,Number(qty.value)+delta));qty.value=String(next);qty.dispatchEvent(new Event("change",{bubbles:true}));}
  minus.addEventListener("click",()=>changeQuantity(-1));plus.addEventListener("click",()=>changeQuantity(1));qty.addEventListener("change",renderDetail);stepper.append(minus,qty,plus);qtyGroup.append(qtyLabel,stepper);
  const total=make("div",undefined,"purchase-total"),totalLabel=make("span");totalLabel.innerHTML='<span data-mn="НИЙТ · ТУРШИЛТ" data-en="TOTAL · DEMO">НИЙТ · ТУРШИЛТ</span>';const amount=make("strong");amount.id="purchase-total";amount.setAttribute("aria-live","polite");total.append(totalLabel,amount);summary.append(qtyGroup,total);panel.append(summary);
  const actions=make("div",undefined,"purchase-actions");actions.append(add,wish);panel.append(actions,status);
- const note=make("p",undefined,"purchase-note");note.innerHTML='<span data-mn="Загварын туршилт · Төлбөр, бодит захиалга идэвхгүй." data-en="Design preview · Payments and live orders disabled.">Загварын туршилт · Төлбөр, бодит захиалга идэвхгүй.</span>';panel.append(note);
+
  const sizeButtons=[...field.querySelectorAll("[data-size]")];if(sizeButtons.length===1)selectedSize=sizeButtons[0].dataset.size;
  }
  }
