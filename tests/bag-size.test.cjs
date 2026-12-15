@@ -1,0 +1,3 @@
+const test=require("node:test"),assert=require("node:assert/strict");const {changeCartSize}=require("../app.js");
+test("bag size move preserves quantity",()=>{assert.deepEqual(changeCartSize([{id:"shadow",size:"S",qty:2}],"shadow","S","M"),{rows:[{id:"shadow",size:"M",qty:2}],changed:true});});
+test("bag size merge preserves total and blocks excess",()=>{const rows=[{id:"shadow",size:"S",qty:3},{id:"shadow",size:"M",qty:8}];assert.deepEqual(changeCartSize(rows,"shadow","S","M"),{rows,changed:false});assert.deepEqual(changeCartSize([{id:"shadow",size:"S",qty:2},{id:"shadow",size:"M",qty:3}],"shadow","S","M"),{rows:[{id:"shadow",size:"M",qty:5}],changed:true});});
