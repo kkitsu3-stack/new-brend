@@ -1,0 +1,2316 @@
+{
+  "schemaVersion": 1,
+  "unit": "cm",
+  "products": {
+    "shadow": {
+      "status": "pending_sample",
+      "source": null,
+      "sampleId": null,
+      "verifiedAt": null,
+      "fields": [
+        {
+          "key": "chestWidth",
+          "mn": "Цээжний өргөн",
+          "en": "Chest width",
+          "methodMn": "Тэгш дэлгээд суганы доогуур хэмжинэ.",
+          "methodEn": "Measure flat across below armholes."
+        },
+        {
+          "key": "bodyLength",
+          "mn": "Биеийн урт",
+          "en": "Body length",
+          "methodMn": "Мөрний дээд цэгээс хормой хүртэл.",
+          "methodEn": "Highest shoulder point to hem."
+        },
+        {
+          "key": "shoulderWidth",
+          "mn": "Мөрний өргөн",
+          "en": "Shoulder width",
+          "methodMn": "Мөрний хоёр оёдлын хооронд; регланд аргыг тусад нь тогтооно.",
+          "methodEn": "Shoulder seam to seam; specify method for raglan."
+        },
+        {
+          "key": "sleeveLength",
+          "mn": "Ханцуйны урт",
+          "en": "Sleeve length",
+          "methodMn": "Мөрний оёдлоос ханцуйны үзүүр хүртэл; регланд эхлэх цэгийг тэмдэглэнэ.",
+          "methodEn": "Shoulder seam to cuff; document raglan start point."
+        }
+      ],
+      "rows": [
+        {
+          "size": "S",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "M",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "L",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XXL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        }
+      ]
+    },
+    "ash": {
+      "status": "pending_sample",
+      "source": null,
+      "sampleId": null,
+      "verifiedAt": null,
+      "fields": [
+        {
+          "key": "chestWidth",
+          "mn": "Цээжний өргөн",
+          "en": "Chest width",
+          "methodMn": "Тэгш дэлгээд суганы доогуур хэмжинэ.",
+          "methodEn": "Measure flat across below armholes."
+        },
+        {
+          "key": "bodyLength",
+          "mn": "Биеийн урт",
+          "en": "Body length",
+          "methodMn": "Мөрний дээд цэгээс хормой хүртэл.",
+          "methodEn": "Highest shoulder point to hem."
+        },
+        {
+          "key": "shoulderWidth",
+          "mn": "Мөрний өргөн",
+          "en": "Shoulder width",
+          "methodMn": "Мөрний хоёр оёдлын хооронд; регланд аргыг тусад нь тогтооно.",
+          "methodEn": "Shoulder seam to seam; specify method for raglan."
+        },
+        {
+          "key": "sleeveLength",
+          "mn": "Ханцуйны урт",
+          "en": "Sleeve length",
+          "methodMn": "Мөрний оёдлоос ханцуйны үзүүр хүртэл; регланд эхлэх цэгийг тэмдэглэнэ.",
+          "methodEn": "Shoulder seam to cuff; document raglan start point."
+        }
+      ],
+      "rows": [
+        {
+          "size": "S",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "M",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "L",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XXL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        }
+      ]
+    },
+    "form": {
+      "status": "pending_sample",
+      "source": null,
+      "sampleId": null,
+      "verifiedAt": null,
+      "fields": [
+        {
+          "key": "chestWidth",
+          "mn": "Цээжний өргөн",
+          "en": "Chest width",
+          "methodMn": "Тэгш дэлгээд суганы доогуур хэмжинэ.",
+          "methodEn": "Measure flat across below armholes."
+        },
+        {
+          "key": "bodyLength",
+          "mn": "Биеийн урт",
+          "en": "Body length",
+          "methodMn": "Мөрний дээд цэгээс хормой хүртэл.",
+          "methodEn": "Highest shoulder point to hem."
+        },
+        {
+          "key": "shoulderWidth",
+          "mn": "Мөрний өргөн",
+          "en": "Shoulder width",
+          "methodMn": "Мөрний хоёр оёдлын хооронд; регланд аргыг тусад нь тогтооно.",
+          "methodEn": "Shoulder seam to seam; specify method for raglan."
+        },
+        {
+          "key": "sleeveLength",
+          "mn": "Ханцуйны урт",
+          "en": "Sleeve length",
+          "methodMn": "Мөрний оёдлоос ханцуйны үзүүр хүртэл; регланд эхлэх цэгийг тэмдэглэнэ.",
+          "methodEn": "Shoulder seam to cuff; document raglan start point."
+        }
+      ],
+      "rows": [
+        {
+          "size": "S",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "M",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "L",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XXL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        }
+      ]
+    },
+    "ember": {
+      "status": "pending_sample",
+      "source": null,
+      "sampleId": null,
+      "verifiedAt": null,
+      "fields": [
+        {
+          "key": "chestWidth",
+          "mn": "Цээжний өргөн",
+          "en": "Chest width",
+          "methodMn": "Тэгш дэлгээд суганы доогуур хэмжинэ.",
+          "methodEn": "Measure flat across below armholes."
+        },
+        {
+          "key": "bodyLength",
+          "mn": "Биеийн урт",
+          "en": "Body length",
+          "methodMn": "Мөрний дээд цэгээс хормой хүртэл.",
+          "methodEn": "Highest shoulder point to hem."
+        },
+        {
+          "key": "shoulderWidth",
+          "mn": "Мөрний өргөн",
+          "en": "Shoulder width",
+          "methodMn": "Мөрний хоёр оёдлын хооронд; регланд аргыг тусад нь тогтооно.",
+          "methodEn": "Shoulder seam to seam; specify method for raglan."
+        },
+        {
+          "key": "sleeveLength",
+          "mn": "Ханцуйны урт",
+          "en": "Sleeve length",
+          "methodMn": "Мөрний оёдлоос ханцуйны үзүүр хүртэл; регланд эхлэх цэгийг тэмдэглэнэ.",
+          "methodEn": "Shoulder seam to cuff; document raglan start point."
+        }
+      ],
+      "rows": [
+        {
+          "size": "S",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "M",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "L",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XXL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        }
+      ]
+    },
+    "noir": {
+      "status": "pending_sample",
+      "source": null,
+      "sampleId": null,
+      "verifiedAt": null,
+      "fields": [
+        {
+          "key": "chestWidth",
+          "mn": "Цээжний өргөн",
+          "en": "Chest width",
+          "methodMn": "Тэгш дэлгээд суганы доогуур хэмжинэ.",
+          "methodEn": "Measure flat across below armholes."
+        },
+        {
+          "key": "bodyLength",
+          "mn": "Биеийн урт",
+          "en": "Body length",
+          "methodMn": "Мөрний дээд цэгээс хормой хүртэл.",
+          "methodEn": "Highest shoulder point to hem."
+        },
+        {
+          "key": "shoulderWidth",
+          "mn": "Мөрний өргөн",
+          "en": "Shoulder width",
+          "methodMn": "Мөрний хоёр оёдлын хооронд; регланд аргыг тусад нь тогтооно.",
+          "methodEn": "Shoulder seam to seam; specify method for raglan."
+        },
+        {
+          "key": "sleeveLength",
+          "mn": "Ханцуйны урт",
+          "en": "Sleeve length",
+          "methodMn": "Мөрний оёдлоос ханцуйны үзүүр хүртэл; регланд эхлэх цэгийг тэмдэглэнэ.",
+          "methodEn": "Shoulder seam to cuff; document raglan start point."
+        }
+      ],
+      "rows": [
+        {
+          "size": "S",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "M",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "L",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XXL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        }
+      ]
+    },
+    "sand": {
+      "status": "pending_sample",
+      "source": null,
+      "sampleId": null,
+      "verifiedAt": null,
+      "fields": [
+        {
+          "key": "chestWidth",
+          "mn": "Цээжний өргөн",
+          "en": "Chest width",
+          "methodMn": "Тэгш дэлгээд суганы доогуур хэмжинэ.",
+          "methodEn": "Measure flat across below armholes."
+        },
+        {
+          "key": "bodyLength",
+          "mn": "Биеийн урт",
+          "en": "Body length",
+          "methodMn": "Мөрний дээд цэгээс хормой хүртэл.",
+          "methodEn": "Highest shoulder point to hem."
+        },
+        {
+          "key": "shoulderWidth",
+          "mn": "Мөрний өргөн",
+          "en": "Shoulder width",
+          "methodMn": "Мөрний хоёр оёдлын хооронд; регланд аргыг тусад нь тогтооно.",
+          "methodEn": "Shoulder seam to seam; specify method for raglan."
+        },
+        {
+          "key": "sleeveLength",
+          "mn": "Ханцуйны урт",
+          "en": "Sleeve length",
+          "methodMn": "Мөрний оёдлоос ханцуйны үзүүр хүртэл; регланд эхлэх цэгийг тэмдэглэнэ.",
+          "methodEn": "Shoulder seam to cuff; document raglan start point."
+        }
+      ],
+      "rows": [
+        {
+          "size": "S",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "M",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "L",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XXL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        }
+      ]
+    },
+    "fox-cap": {
+      "status": "pending_sample",
+      "source": null,
+      "sampleId": null,
+      "verifiedAt": null,
+      "fields": [
+        {
+          "key": "headCircumference",
+          "mn": "Дотор тойрог",
+          "en": "Inner circumference",
+          "methodMn": "Дотор туузыг хэмжинэ; тохируулга, суналтын хүрээг тусад нь батална.",
+          "methodEn": "Measure inner band; verify adjustment range separately."
+        }
+      ],
+      "rows": [
+        {
+          "size": "ONE SIZE",
+          "measurements": {
+            "headCircumference": null
+          }
+        }
+      ]
+    },
+    "stone": {
+      "status": "pending_sample",
+      "source": null,
+      "sampleId": null,
+      "verifiedAt": null,
+      "fields": [
+        {
+          "key": "waistWidth",
+          "mn": "Бэлхүүсний өргөн",
+          "en": "Waist width",
+          "methodMn": "Сунгалгүй дэлгээд нэг захаас нөгөө зах хүртэл.",
+          "methodEn": "Measure waistband flat without stretching."
+        },
+        {
+          "key": "hipWidth",
+          "mn": "Ташааны өргөн",
+          "en": "Hip width",
+          "methodMn": "Тогтоосон түвшинд хэмжиж түвшнийг тэмдэглэнэ.",
+          "methodEn": "Measure at a documented hip level."
+        },
+        {
+          "key": "inseam",
+          "mn": "Дотор урт",
+          "en": "Inseam",
+          "methodMn": "Салтааны оёдлоос хормой хүртэл дотор талаас.",
+          "methodEn": "Crotch seam to hem along inseam."
+        },
+        {
+          "key": "outseam",
+          "mn": "Гадна урт",
+          "en": "Outseam",
+          "methodMn": "Бүсэлхийн дээд ирмэгээс хормой хүртэл.",
+          "methodEn": "Waistband top to hem along outside."
+        }
+      ],
+      "rows": [
+        {
+          "size": "S",
+          "measurements": {
+            "waistWidth": null,
+            "hipWidth": null,
+            "inseam": null,
+            "outseam": null
+          }
+        },
+        {
+          "size": "M",
+          "measurements": {
+            "waistWidth": null,
+            "hipWidth": null,
+            "inseam": null,
+            "outseam": null
+          }
+        },
+        {
+          "size": "L",
+          "measurements": {
+            "waistWidth": null,
+            "hipWidth": null,
+            "inseam": null,
+            "outseam": null
+          }
+        },
+        {
+          "size": "XL",
+          "measurements": {
+            "waistWidth": null,
+            "hipWidth": null,
+            "inseam": null,
+            "outseam": null
+          }
+        },
+        {
+          "size": "XXL",
+          "measurements": {
+            "waistWidth": null,
+            "hipWidth": null,
+            "inseam": null,
+            "outseam": null
+          }
+        }
+      ]
+    },
+    "mist": {
+      "status": "pending_sample",
+      "source": null,
+      "sampleId": null,
+      "verifiedAt": null,
+      "fields": [
+        {
+          "key": "chestWidth",
+          "mn": "Цээжний өргөн",
+          "en": "Chest width",
+          "methodMn": "Тэгш дэлгээд суганы доогуур хэмжинэ.",
+          "methodEn": "Measure flat across below armholes."
+        },
+        {
+          "key": "bodyLength",
+          "mn": "Биеийн урт",
+          "en": "Body length",
+          "methodMn": "Мөрний дээд цэгээс хормой хүртэл.",
+          "methodEn": "Highest shoulder point to hem."
+        },
+        {
+          "key": "shoulderWidth",
+          "mn": "Мөрний өргөн",
+          "en": "Shoulder width",
+          "methodMn": "Мөрний хоёр оёдлын хооронд; регланд аргыг тусад нь тогтооно.",
+          "methodEn": "Shoulder seam to seam; specify method for raglan."
+        },
+        {
+          "key": "sleeveLength",
+          "mn": "Ханцуйны урт",
+          "en": "Sleeve length",
+          "methodMn": "Мөрний оёдлоос ханцуйны үзүүр хүртэл; регланд эхлэх цэгийг тэмдэглэнэ.",
+          "methodEn": "Shoulder seam to cuff; document raglan start point."
+        }
+      ],
+      "rows": [
+        {
+          "size": "S",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "M",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "L",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XXL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        }
+      ]
+    },
+    "dusk": {
+      "status": "pending_sample",
+      "source": null,
+      "sampleId": null,
+      "verifiedAt": null,
+      "fields": [
+        {
+          "key": "chestWidth",
+          "mn": "Цээжний өргөн",
+          "en": "Chest width",
+          "methodMn": "Тэгш дэлгээд суганы доогуур хэмжинэ.",
+          "methodEn": "Measure flat across below armholes."
+        },
+        {
+          "key": "bodyLength",
+          "mn": "Биеийн урт",
+          "en": "Body length",
+          "methodMn": "Мөрний дээд цэгээс хормой хүртэл.",
+          "methodEn": "Highest shoulder point to hem."
+        },
+        {
+          "key": "shoulderWidth",
+          "mn": "Мөрний өргөн",
+          "en": "Shoulder width",
+          "methodMn": "Мөрний хоёр оёдлын хооронд; регланд аргыг тусад нь тогтооно.",
+          "methodEn": "Shoulder seam to seam; specify method for raglan."
+        },
+        {
+          "key": "sleeveLength",
+          "mn": "Ханцуйны урт",
+          "en": "Sleeve length",
+          "methodMn": "Мөрний оёдлоос ханцуйны үзүүр хүртэл; регланд эхлэх цэгийг тэмдэглэнэ.",
+          "methodEn": "Shoulder seam to cuff; document raglan start point."
+        }
+      ],
+      "rows": [
+        {
+          "size": "S",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "M",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "L",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XXL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        }
+      ]
+    },
+    "origin": {
+      "status": "pending_sample",
+      "source": null,
+      "sampleId": null,
+      "verifiedAt": null,
+      "fields": [
+        {
+          "key": "chestWidth",
+          "mn": "Цээжний өргөн",
+          "en": "Chest width",
+          "methodMn": "Тэгш дэлгээд суганы доогуур хэмжинэ.",
+          "methodEn": "Measure flat across below armholes."
+        },
+        {
+          "key": "bodyLength",
+          "mn": "Биеийн урт",
+          "en": "Body length",
+          "methodMn": "Мөрний дээд цэгээс хормой хүртэл.",
+          "methodEn": "Highest shoulder point to hem."
+        },
+        {
+          "key": "shoulderWidth",
+          "mn": "Мөрний өргөн",
+          "en": "Shoulder width",
+          "methodMn": "Мөрний хоёр оёдлын хооронд; регланд аргыг тусад нь тогтооно.",
+          "methodEn": "Shoulder seam to seam; specify method for raglan."
+        },
+        {
+          "key": "sleeveLength",
+          "mn": "Ханцуйны урт",
+          "en": "Sleeve length",
+          "methodMn": "Мөрний оёдлоос ханцуйны үзүүр хүртэл; регланд эхлэх цэгийг тэмдэглэнэ.",
+          "methodEn": "Shoulder seam to cuff; document raglan start point."
+        }
+      ],
+      "rows": [
+        {
+          "size": "S",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "M",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "L",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XXL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        }
+      ]
+    },
+    "void": {
+      "status": "pending_sample",
+      "source": null,
+      "sampleId": null,
+      "verifiedAt": null,
+      "fields": [
+        {
+          "key": "chestWidth",
+          "mn": "Цээжний өргөн",
+          "en": "Chest width",
+          "methodMn": "Тэгш дэлгээд суганы доогуур хэмжинэ.",
+          "methodEn": "Measure flat across below armholes."
+        },
+        {
+          "key": "bodyLength",
+          "mn": "Биеийн урт",
+          "en": "Body length",
+          "methodMn": "Мөрний дээд цэгээс хормой хүртэл.",
+          "methodEn": "Highest shoulder point to hem."
+        },
+        {
+          "key": "shoulderWidth",
+          "mn": "Мөрний өргөн",
+          "en": "Shoulder width",
+          "methodMn": "Мөрний хоёр оёдлын хооронд; регланд аргыг тусад нь тогтооно.",
+          "methodEn": "Shoulder seam to seam; specify method for raglan."
+        },
+        {
+          "key": "sleeveLength",
+          "mn": "Ханцуйны урт",
+          "en": "Sleeve length",
+          "methodMn": "Мөрний оёдлоос ханцуйны үзүүр хүртэл; регланд эхлэх цэгийг тэмдэглэнэ.",
+          "methodEn": "Shoulder seam to cuff; document raglan start point."
+        }
+      ],
+      "rows": [
+        {
+          "size": "S",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "M",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "L",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XXL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        }
+      ]
+    },
+    "haze": {
+      "status": "pending_sample",
+      "source": null,
+      "sampleId": null,
+      "verifiedAt": null,
+      "fields": [
+        {
+          "key": "chestWidth",
+          "mn": "Цээжний өргөн",
+          "en": "Chest width",
+          "methodMn": "Тэгш дэлгээд суганы доогуур хэмжинэ.",
+          "methodEn": "Measure flat across below armholes."
+        },
+        {
+          "key": "bodyLength",
+          "mn": "Биеийн урт",
+          "en": "Body length",
+          "methodMn": "Мөрний дээд цэгээс хормой хүртэл.",
+          "methodEn": "Highest shoulder point to hem."
+        },
+        {
+          "key": "shoulderWidth",
+          "mn": "Мөрний өргөн",
+          "en": "Shoulder width",
+          "methodMn": "Мөрний хоёр оёдлын хооронд; регланд аргыг тусад нь тогтооно.",
+          "methodEn": "Shoulder seam to seam; specify method for raglan."
+        },
+        {
+          "key": "sleeveLength",
+          "mn": "Ханцуйны урт",
+          "en": "Sleeve length",
+          "methodMn": "Мөрний оёдлоос ханцуйны үзүүр хүртэл; регланд эхлэх цэгийг тэмдэглэнэ.",
+          "methodEn": "Shoulder seam to cuff; document raglan start point."
+        }
+      ],
+      "rows": [
+        {
+          "size": "S",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "M",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "L",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XXL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        }
+      ]
+    },
+    "lunar": {
+      "status": "pending_sample",
+      "source": null,
+      "sampleId": null,
+      "verifiedAt": null,
+      "fields": [
+        {
+          "key": "chestWidth",
+          "mn": "Цээжний өргөн",
+          "en": "Chest width",
+          "methodMn": "Тэгш дэлгээд суганы доогуур хэмжинэ.",
+          "methodEn": "Measure flat across below armholes."
+        },
+        {
+          "key": "bodyLength",
+          "mn": "Биеийн урт",
+          "en": "Body length",
+          "methodMn": "Мөрний дээд цэгээс хормой хүртэл.",
+          "methodEn": "Highest shoulder point to hem."
+        },
+        {
+          "key": "shoulderWidth",
+          "mn": "Мөрний өргөн",
+          "en": "Shoulder width",
+          "methodMn": "Мөрний хоёр оёдлын хооронд; регланд аргыг тусад нь тогтооно.",
+          "methodEn": "Shoulder seam to seam; specify method for raglan."
+        },
+        {
+          "key": "sleeveLength",
+          "mn": "Ханцуйны урт",
+          "en": "Sleeve length",
+          "methodMn": "Мөрний оёдлоос ханцуйны үзүүр хүртэл; регланд эхлэх цэгийг тэмдэглэнэ.",
+          "methodEn": "Shoulder seam to cuff; document raglan start point."
+        }
+      ],
+      "rows": [
+        {
+          "size": "S",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "M",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "L",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XXL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        }
+      ]
+    },
+    "rift": {
+      "status": "pending_sample",
+      "source": null,
+      "sampleId": null,
+      "verifiedAt": null,
+      "fields": [
+        {
+          "key": "chestWidth",
+          "mn": "Цээжний өргөн",
+          "en": "Chest width",
+          "methodMn": "Тэгш дэлгээд суганы доогуур хэмжинэ.",
+          "methodEn": "Measure flat across below armholes."
+        },
+        {
+          "key": "bodyLength",
+          "mn": "Биеийн урт",
+          "en": "Body length",
+          "methodMn": "Мөрний дээд цэгээс хормой хүртэл.",
+          "methodEn": "Highest shoulder point to hem."
+        },
+        {
+          "key": "shoulderWidth",
+          "mn": "Мөрний өргөн",
+          "en": "Shoulder width",
+          "methodMn": "Мөрний хоёр оёдлын хооронд; регланд аргыг тусад нь тогтооно.",
+          "methodEn": "Shoulder seam to seam; specify method for raglan."
+        },
+        {
+          "key": "sleeveLength",
+          "mn": "Ханцуйны урт",
+          "en": "Sleeve length",
+          "methodMn": "Мөрний оёдлоос ханцуйны үзүүр хүртэл; регланд эхлэх цэгийг тэмдэглэнэ.",
+          "methodEn": "Shoulder seam to cuff; document raglan start point."
+        }
+      ],
+      "rows": [
+        {
+          "size": "S",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "M",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "L",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XXL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        }
+      ]
+    },
+    "axis": {
+      "status": "pending_sample",
+      "source": null,
+      "sampleId": null,
+      "verifiedAt": null,
+      "fields": [
+        {
+          "key": "chestWidth",
+          "mn": "Цээжний өргөн",
+          "en": "Chest width",
+          "methodMn": "Тэгш дэлгээд суганы доогуур хэмжинэ.",
+          "methodEn": "Measure flat across below armholes."
+        },
+        {
+          "key": "bodyLength",
+          "mn": "Биеийн урт",
+          "en": "Body length",
+          "methodMn": "Мөрний дээд цэгээс хормой хүртэл.",
+          "methodEn": "Highest shoulder point to hem."
+        },
+        {
+          "key": "shoulderWidth",
+          "mn": "Мөрний өргөн",
+          "en": "Shoulder width",
+          "methodMn": "Мөрний хоёр оёдлын хооронд; регланд аргыг тусад нь тогтооно.",
+          "methodEn": "Shoulder seam to seam; specify method for raglan."
+        },
+        {
+          "key": "sleeveLength",
+          "mn": "Ханцуйны урт",
+          "en": "Sleeve length",
+          "methodMn": "Мөрний оёдлоос ханцуйны үзүүр хүртэл; регланд эхлэх цэгийг тэмдэглэнэ.",
+          "methodEn": "Shoulder seam to cuff; document raglan start point."
+        }
+      ],
+      "rows": [
+        {
+          "size": "S",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "M",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "L",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XXL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        }
+      ]
+    },
+    "vanta": {
+      "status": "pending_sample",
+      "source": null,
+      "sampleId": null,
+      "verifiedAt": null,
+      "fields": [
+        {
+          "key": "chestWidth",
+          "mn": "Цээжний өргөн",
+          "en": "Chest width",
+          "methodMn": "Тэгш дэлгээд суганы доогуур хэмжинэ.",
+          "methodEn": "Measure flat across below armholes."
+        },
+        {
+          "key": "bodyLength",
+          "mn": "Биеийн урт",
+          "en": "Body length",
+          "methodMn": "Мөрний дээд цэгээс хормой хүртэл.",
+          "methodEn": "Highest shoulder point to hem."
+        },
+        {
+          "key": "shoulderWidth",
+          "mn": "Мөрний өргөн",
+          "en": "Shoulder width",
+          "methodMn": "Мөрний хоёр оёдлын хооронд; регланд аргыг тусад нь тогтооно.",
+          "methodEn": "Shoulder seam to seam; specify method for raglan."
+        },
+        {
+          "key": "sleeveLength",
+          "mn": "Ханцуйны урт",
+          "en": "Sleeve length",
+          "methodMn": "Мөрний оёдлоос ханцуйны үзүүр хүртэл; регланд эхлэх цэгийг тэмдэглэнэ.",
+          "methodEn": "Shoulder seam to cuff; document raglan start point."
+        }
+      ],
+      "rows": [
+        {
+          "size": "S",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "M",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "L",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XXL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        }
+      ]
+    },
+    "bloom": {
+      "status": "pending_sample",
+      "source": null,
+      "sampleId": null,
+      "verifiedAt": null,
+      "fields": [
+        {
+          "key": "chestWidth",
+          "mn": "Цээжний өргөн",
+          "en": "Chest width",
+          "methodMn": "Тэгш дэлгээд суганы доогуур хэмжинэ.",
+          "methodEn": "Measure flat across below armholes."
+        },
+        {
+          "key": "bodyLength",
+          "mn": "Биеийн урт",
+          "en": "Body length",
+          "methodMn": "Мөрний дээд цэгээс хормой хүртэл.",
+          "methodEn": "Highest shoulder point to hem."
+        },
+        {
+          "key": "shoulderWidth",
+          "mn": "Мөрний өргөн",
+          "en": "Shoulder width",
+          "methodMn": "Мөрний хоёр оёдлын хооронд; регланд аргыг тусад нь тогтооно.",
+          "methodEn": "Shoulder seam to seam; specify method for raglan."
+        },
+        {
+          "key": "sleeveLength",
+          "mn": "Ханцуйны урт",
+          "en": "Sleeve length",
+          "methodMn": "Мөрний оёдлоос ханцуйны үзүүр хүртэл; регланд эхлэх цэгийг тэмдэглэнэ.",
+          "methodEn": "Shoulder seam to cuff; document raglan start point."
+        }
+      ],
+      "rows": [
+        {
+          "size": "S",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "M",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "L",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XXL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        }
+      ]
+    },
+    "cinder": {
+      "status": "pending_sample",
+      "source": null,
+      "sampleId": null,
+      "verifiedAt": null,
+      "fields": [
+        {
+          "key": "chestWidth",
+          "mn": "Цээжний өргөн",
+          "en": "Chest width",
+          "methodMn": "Тэгш дэлгээд суганы доогуур хэмжинэ.",
+          "methodEn": "Measure flat across below armholes."
+        },
+        {
+          "key": "bodyLength",
+          "mn": "Биеийн урт",
+          "en": "Body length",
+          "methodMn": "Мөрний дээд цэгээс хормой хүртэл.",
+          "methodEn": "Highest shoulder point to hem."
+        },
+        {
+          "key": "shoulderWidth",
+          "mn": "Мөрний өргөн",
+          "en": "Shoulder width",
+          "methodMn": "Мөрний хоёр оёдлын хооронд; регланд аргыг тусад нь тогтооно.",
+          "methodEn": "Shoulder seam to seam; specify method for raglan."
+        },
+        {
+          "key": "sleeveLength",
+          "mn": "Ханцуйны урт",
+          "en": "Sleeve length",
+          "methodMn": "Мөрний оёдлоос ханцуйны үзүүр хүртэл; регланд эхлэх цэгийг тэмдэглэнэ.",
+          "methodEn": "Shoulder seam to cuff; document raglan start point."
+        }
+      ],
+      "rows": [
+        {
+          "size": "S",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "M",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "L",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XXL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        }
+      ]
+    },
+    "echo": {
+      "status": "pending_sample",
+      "source": null,
+      "sampleId": null,
+      "verifiedAt": null,
+      "fields": [
+        {
+          "key": "chestWidth",
+          "mn": "Цээжний өргөн",
+          "en": "Chest width",
+          "methodMn": "Тэгш дэлгээд суганы доогуур хэмжинэ.",
+          "methodEn": "Measure flat across below armholes."
+        },
+        {
+          "key": "bodyLength",
+          "mn": "Биеийн урт",
+          "en": "Body length",
+          "methodMn": "Мөрний дээд цэгээс хормой хүртэл.",
+          "methodEn": "Highest shoulder point to hem."
+        },
+        {
+          "key": "shoulderWidth",
+          "mn": "Мөрний өргөн",
+          "en": "Shoulder width",
+          "methodMn": "Мөрний хоёр оёдлын хооронд; регланд аргыг тусад нь тогтооно.",
+          "methodEn": "Shoulder seam to seam; specify method for raglan."
+        },
+        {
+          "key": "sleeveLength",
+          "mn": "Ханцуйны урт",
+          "en": "Sleeve length",
+          "methodMn": "Мөрний оёдлоос ханцуйны үзүүр хүртэл; регланд эхлэх цэгийг тэмдэглэнэ.",
+          "methodEn": "Shoulder seam to cuff; document raglan start point."
+        }
+      ],
+      "rows": [
+        {
+          "size": "S",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "M",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "L",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XXL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        }
+      ]
+    },
+    "linen": {
+      "status": "pending_sample",
+      "source": null,
+      "sampleId": null,
+      "verifiedAt": null,
+      "fields": [
+        {
+          "key": "chestWidth",
+          "mn": "Цээжний өргөн",
+          "en": "Chest width",
+          "methodMn": "Тэгш дэлгээд суганы доогуур хэмжинэ.",
+          "methodEn": "Measure flat across below armholes."
+        },
+        {
+          "key": "bodyLength",
+          "mn": "Биеийн урт",
+          "en": "Body length",
+          "methodMn": "Мөрний дээд цэгээс хормой хүртэл.",
+          "methodEn": "Highest shoulder point to hem."
+        },
+        {
+          "key": "shoulderWidth",
+          "mn": "Мөрний өргөн",
+          "en": "Shoulder width",
+          "methodMn": "Мөрний хоёр оёдлын хооронд; регланд аргыг тусад нь тогтооно.",
+          "methodEn": "Shoulder seam to seam; specify method for raglan."
+        },
+        {
+          "key": "sleeveLength",
+          "mn": "Ханцуйны урт",
+          "en": "Sleeve length",
+          "methodMn": "Мөрний оёдлоос ханцуйны үзүүр хүртэл; регланд эхлэх цэгийг тэмдэглэнэ.",
+          "methodEn": "Shoulder seam to cuff; document raglan start point."
+        }
+      ],
+      "rows": [
+        {
+          "size": "S",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "M",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "L",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XXL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        }
+      ]
+    },
+    "nova": {
+      "status": "pending_sample",
+      "source": null,
+      "sampleId": null,
+      "verifiedAt": null,
+      "fields": [
+        {
+          "key": "chestWidth",
+          "mn": "Цээжний өргөн",
+          "en": "Chest width",
+          "methodMn": "Тэгш дэлгээд суганы доогуур хэмжинэ.",
+          "methodEn": "Measure flat across below armholes."
+        },
+        {
+          "key": "bodyLength",
+          "mn": "Биеийн урт",
+          "en": "Body length",
+          "methodMn": "Мөрний дээд цэгээс хормой хүртэл.",
+          "methodEn": "Highest shoulder point to hem."
+        },
+        {
+          "key": "shoulderWidth",
+          "mn": "Мөрний өргөн",
+          "en": "Shoulder width",
+          "methodMn": "Мөрний хоёр оёдлын хооронд; регланд аргыг тусад нь тогтооно.",
+          "methodEn": "Shoulder seam to seam; specify method for raglan."
+        },
+        {
+          "key": "sleeveLength",
+          "mn": "Ханцуйны урт",
+          "en": "Sleeve length",
+          "methodMn": "Мөрний оёдлоос ханцуйны үзүүр хүртэл; регланд эхлэх цэгийг тэмдэглэнэ.",
+          "methodEn": "Shoulder seam to cuff; document raglan start point."
+        }
+      ],
+      "rows": [
+        {
+          "size": "S",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "M",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "L",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XXL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        }
+      ]
+    },
+    "signal": {
+      "status": "pending_sample",
+      "source": null,
+      "sampleId": null,
+      "verifiedAt": null,
+      "fields": [
+        {
+          "key": "chestWidth",
+          "mn": "Цээжний өргөн",
+          "en": "Chest width",
+          "methodMn": "Тэгш дэлгээд суганы доогуур хэмжинэ.",
+          "methodEn": "Measure flat across below armholes."
+        },
+        {
+          "key": "bodyLength",
+          "mn": "Биеийн урт",
+          "en": "Body length",
+          "methodMn": "Мөрний дээд цэгээс хормой хүртэл.",
+          "methodEn": "Highest shoulder point to hem."
+        },
+        {
+          "key": "shoulderWidth",
+          "mn": "Мөрний өргөн",
+          "en": "Shoulder width",
+          "methodMn": "Мөрний хоёр оёдлын хооронд; регланд аргыг тусад нь тогтооно.",
+          "methodEn": "Shoulder seam to seam; specify method for raglan."
+        },
+        {
+          "key": "sleeveLength",
+          "mn": "Ханцуйны урт",
+          "en": "Sleeve length",
+          "methodMn": "Мөрний оёдлоос ханцуйны үзүүр хүртэл; регланд эхлэх цэгийг тэмдэглэнэ.",
+          "methodEn": "Shoulder seam to cuff; document raglan start point."
+        }
+      ],
+      "rows": [
+        {
+          "size": "S",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "M",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "L",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XXL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        }
+      ]
+    },
+    "arc": {
+      "status": "pending_sample",
+      "source": null,
+      "sampleId": null,
+      "verifiedAt": null,
+      "fields": [
+        {
+          "key": "chestWidth",
+          "mn": "Цээжний өргөн",
+          "en": "Chest width",
+          "methodMn": "Тэгш дэлгээд суганы доогуур хэмжинэ.",
+          "methodEn": "Measure flat across below armholes."
+        },
+        {
+          "key": "bodyLength",
+          "mn": "Биеийн урт",
+          "en": "Body length",
+          "methodMn": "Мөрний дээд цэгээс хормой хүртэл.",
+          "methodEn": "Highest shoulder point to hem."
+        },
+        {
+          "key": "shoulderWidth",
+          "mn": "Мөрний өргөн",
+          "en": "Shoulder width",
+          "methodMn": "Мөрний хоёр оёдлын хооронд; регланд аргыг тусад нь тогтооно.",
+          "methodEn": "Shoulder seam to seam; specify method for raglan."
+        },
+        {
+          "key": "sleeveLength",
+          "mn": "Ханцуйны урт",
+          "en": "Sleeve length",
+          "methodMn": "Мөрний оёдлоос ханцуйны үзүүр хүртэл; регланд эхлэх цэгийг тэмдэглэнэ.",
+          "methodEn": "Shoulder seam to cuff; document raglan start point."
+        }
+      ],
+      "rows": [
+        {
+          "size": "S",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "M",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "L",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XXL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        }
+      ]
+    },
+    "chrome": {
+      "status": "pending_sample",
+      "source": null,
+      "sampleId": null,
+      "verifiedAt": null,
+      "fields": [
+        {
+          "key": "chestWidth",
+          "mn": "Цээжний өргөн",
+          "en": "Chest width",
+          "methodMn": "Тэгш дэлгээд суганы доогуур хэмжинэ.",
+          "methodEn": "Measure flat across below armholes."
+        },
+        {
+          "key": "bodyLength",
+          "mn": "Биеийн урт",
+          "en": "Body length",
+          "methodMn": "Мөрний дээд цэгээс хормой хүртэл.",
+          "methodEn": "Highest shoulder point to hem."
+        },
+        {
+          "key": "shoulderWidth",
+          "mn": "Мөрний өргөн",
+          "en": "Shoulder width",
+          "methodMn": "Мөрний хоёр оёдлын хооронд; регланд аргыг тусад нь тогтооно.",
+          "methodEn": "Shoulder seam to seam; specify method for raglan."
+        },
+        {
+          "key": "sleeveLength",
+          "mn": "Ханцуйны урт",
+          "en": "Sleeve length",
+          "methodMn": "Мөрний оёдлоос ханцуйны үзүүр хүртэл; регланд эхлэх цэгийг тэмдэглэнэ.",
+          "methodEn": "Shoulder seam to cuff; document raglan start point."
+        }
+      ],
+      "rows": [
+        {
+          "size": "S",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "M",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "L",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        },
+        {
+          "size": "XXL",
+          "measurements": {
+            "chestWidth": null,
+            "bodyLength": null,
+            "shoulderWidth": null,
+            "sleeveLength": null
+          }
+        }
+      ]
+    },
+    "drift": {
+      "status": "pending_sample",
+      "source": null,
+      "sampleId": null,
+      "verifiedAt": null,
+      "fields": [
+        {
+          "key": "waistWidth",
+          "mn": "Бэлхүүсний өргөн",
+          "en": "Waist width",
+          "methodMn": "Сунгалгүй дэлгээд нэг захаас нөгөө зах хүртэл.",
+          "methodEn": "Measure waistband flat without stretching."
+        },
+        {
+          "key": "hipWidth",
+          "mn": "Ташааны өргөн",
+          "en": "Hip width",
+          "methodMn": "Тогтоосон түвшинд хэмжиж түвшнийг тэмдэглэнэ.",
+          "methodEn": "Measure at a documented hip level."
+        },
+        {
+          "key": "inseam",
+          "mn": "Дотор урт",
+          "en": "Inseam",
+          "methodMn": "Салтааны оёдлоос хормой хүртэл дотор талаас.",
+          "methodEn": "Crotch seam to hem along inseam."
+        },
+        {
+          "key": "outseam",
+          "mn": "Гадна урт",
+          "en": "Outseam",
+          "methodMn": "Бүсэлхийн дээд ирмэгээс хормой хүртэл.",
+          "methodEn": "Waistband top to hem along outside."
+        }
+      ],
+      "rows": [
+        {
+          "size": "S",
+          "measurements": {
+            "waistWidth": null,
+            "hipWidth": null,
+            "inseam": null,
+            "outseam": null
+          }
+        },
+        {
+          "size": "M",
+          "measurements": {
+            "waistWidth": null,
+            "hipWidth": null,
+            "inseam": null,
+            "outseam": null
+          }
+        },
+        {
+          "size": "L",
+          "measurements": {
+            "waistWidth": null,
+            "hipWidth": null,
+            "inseam": null,
+            "outseam": null
+          }
+        },
+        {
+          "size": "XL",
+          "measurements": {
+            "waistWidth": null,
+            "hipWidth": null,
+            "inseam": null,
+            "outseam": null
+          }
+        },
+        {
+          "size": "XXL",
+          "measurements": {
+            "waistWidth": null,
+            "hipWidth": null,
+            "inseam": null,
+            "outseam": null
+          }
+        }
+      ]
+    },
+    "terrain": {
+      "status": "pending_sample",
+      "source": null,
+      "sampleId": null,
+      "verifiedAt": null,
+      "fields": [
+        {
+          "key": "waistWidth",
+          "mn": "Бэлхүүсний өргөн",
+          "en": "Waist width",
+          "methodMn": "Сунгалгүй дэлгээд нэг захаас нөгөө зах хүртэл.",
+          "methodEn": "Measure waistband flat without stretching."
+        },
+        {
+          "key": "hipWidth",
+          "mn": "Ташааны өргөн",
+          "en": "Hip width",
+          "methodMn": "Тогтоосон түвшинд хэмжиж түвшнийг тэмдэглэнэ.",
+          "methodEn": "Measure at a documented hip level."
+        },
+        {
+          "key": "inseam",
+          "mn": "Дотор урт",
+          "en": "Inseam",
+          "methodMn": "Салтааны оёдлоос хормой хүртэл дотор талаас.",
+          "methodEn": "Crotch seam to hem along inseam."
+        },
+        {
+          "key": "outseam",
+          "mn": "Гадна урт",
+          "en": "Outseam",
+          "methodMn": "Бүсэлхийн дээд ирмэгээс хормой хүртэл.",
+          "methodEn": "Waistband top to hem along outside."
+        }
+      ],
+      "rows": [
+        {
+          "size": "S",
+          "measurements": {
+            "waistWidth": null,
+            "hipWidth": null,
+            "inseam": null,
+            "outseam": null
+          }
+        },
+        {
+          "size": "M",
+          "measurements": {
+            "waistWidth": null,
+            "hipWidth": null,
+            "inseam": null,
+            "outseam": null
+          }
+        },
+        {
+          "size": "L",
+          "measurements": {
+            "waistWidth": null,
+            "hipWidth": null,
+            "inseam": null,
+            "outseam": null
+          }
+        },
+        {
+          "size": "XL",
+          "measurements": {
+            "waistWidth": null,
+            "hipWidth": null,
+            "inseam": null,
+            "outseam": null
+          }
+        },
+        {
+          "size": "XXL",
+          "measurements": {
+            "waistWidth": null,
+            "hipWidth": null,
+            "inseam": null,
+            "outseam": null
+          }
+        }
+      ]
+    },
+    "silhouette": {
+      "status": "pending_sample",
+      "source": null,
+      "sampleId": null,
+      "verifiedAt": null,
+      "fields": [
+        {
+          "key": "waistWidth",
+          "mn": "Бэлхүүсний өргөн",
+          "en": "Waist width",
+          "methodMn": "Сунгалгүй дэлгээд нэг захаас нөгөө зах хүртэл.",
+          "methodEn": "Measure waistband flat without stretching."
+        },
+        {
+          "key": "hipWidth",
+          "mn": "Ташааны өргөн",
+          "en": "Hip width",
+          "methodMn": "Тогтоосон түвшинд хэмжиж түвшнийг тэмдэглэнэ.",
+          "methodEn": "Measure at a documented hip level."
+        },
+        {
+          "key": "inseam",
+          "mn": "Дотор урт",
+          "en": "Inseam",
+          "methodMn": "Салтааны оёдлоос хормой хүртэл дотор талаас.",
+          "methodEn": "Crotch seam to hem along inseam."
+        },
+        {
+          "key": "outseam",
+          "mn": "Гадна урт",
+          "en": "Outseam",
+          "methodMn": "Бүсэлхийн дээд ирмэгээс хормой хүртэл.",
+          "methodEn": "Waistband top to hem along outside."
+        }
+      ],
+      "rows": [
+        {
+          "size": "S",
+          "measurements": {
+            "waistWidth": null,
+            "hipWidth": null,
+            "inseam": null,
+            "outseam": null
+          }
+        },
+        {
+          "size": "M",
+          "measurements": {
+            "waistWidth": null,
+            "hipWidth": null,
+            "inseam": null,
+            "outseam": null
+          }
+        },
+        {
+          "size": "L",
+          "measurements": {
+            "waistWidth": null,
+            "hipWidth": null,
+            "inseam": null,
+            "outseam": null
+          }
+        },
+        {
+          "size": "XL",
+          "measurements": {
+            "waistWidth": null,
+            "hipWidth": null,
+            "inseam": null,
+            "outseam": null
+          }
+        },
+        {
+          "size": "XXL",
+          "measurements": {
+            "waistWidth": null,
+            "hipWidth": null,
+            "inseam": null,
+            "outseam": null
+          }
+        }
+      ]
+    },
+    "halo": {
+      "status": "pending_sample",
+      "source": null,
+      "sampleId": null,
+      "verifiedAt": null,
+      "fields": [
+        {
+          "key": "headCircumference",
+          "mn": "Дотор тойрог",
+          "en": "Inner circumference",
+          "methodMn": "Дотор туузыг хэмжинэ; тохируулга, суналтын хүрээг тусад нь батална.",
+          "methodEn": "Measure inner band; verify adjustment range separately."
+        }
+      ],
+      "rows": [
+        {
+          "size": "ONE SIZE",
+          "measurements": {
+            "headCircumference": null
+          }
+        }
+      ]
+    },
+    "orbit": {
+      "status": "pending_sample",
+      "source": null,
+      "sampleId": null,
+      "verifiedAt": null,
+      "fields": [
+        {
+          "key": "headCircumference",
+          "mn": "Дотор тойрог",
+          "en": "Inner circumference",
+          "methodMn": "Дотор туузыг хэмжинэ; тохируулга, суналтын хүрээг тусад нь батална.",
+          "methodEn": "Measure inner band; verify adjustment range separately."
+        }
+      ],
+      "rows": [
+        {
+          "size": "ONE SIZE",
+          "measurements": {
+            "headCircumference": null
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,2 @@
+# Physical sample measurement approval
+Record product ID, size, sample ID, pattern revision, measurement method, actual cm values, approved tolerance, inspector, date and approval date. Lay sample flat; do not stretch unless method specifies it. Document measurement points; resolve discrepancies and retain sample photos and supplier specification. Agree raglan and adjustable headwear methods with manufacturer. Only approved physical measurements may replace null fields in assets/size-specs.json. This is a proposed workflow, not a certification.
