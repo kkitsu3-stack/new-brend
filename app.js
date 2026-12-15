@@ -153,4 +153,4 @@ if(typeof document!=="undefined"){const premiumScript=document.createElement("sc
 if(typeof document!=="undefined"){const s=document.createElement("script");s.src="rails.js?v=2.0.4";s.defer=true;document.head.append(s);}
 
 /* V2.1.2: independent editorial module; no cart or passport changes. */
-if(typeof document!=="undefined"&&(document.querySelector("[data-rebirth-section]")||["mist","void","lunar","echo","drift","silhouette"].includes(document.querySelector("#product-detail")?.dataset.productId))){const s=document.createElement("script");s.src="rebirth.js?v=2.1.2";document.head.append(s);}
+if(typeof document!=="undefined"&&(document.querySelector("[data-rebirth-section]")||["mist","void","lunar","echo","drift","silhouette"].includes(document.querySelector("#product-detail")?.dataset.productId))){const s=document.createElement("script");s.src="rebirth.js?v=2.1.3";document.head.append(s);}
