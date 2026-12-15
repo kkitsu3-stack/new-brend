@@ -1,8 +1,8 @@
-name: KITSUNE prototype QA
+name: KITSUNE V2.0.8 identity QA
 on:
   push:
     branches: [prototype]
-    paths: ['.github/workflows/v14-browser-qa.yml', 'tests/browser-check.cjs', 'tests/final-verification.cjs', 'tests/media-guard.cjs', 'tests/commerce.test.cjs', 'api/**', 'lib/**', 'database/**', 'rails.js', 'app.js', 'styles.css', 'assets/premium-runtime.js', 'tests/rails.test.cjs', 'identity.js', 'passport.html', 'tests/passports.test.cjs','tests/expansion.test.cjs','*.html','assets/concepts/**','assets/size-specs.json','tests/measurement.test.cjs','rebirth.js','rebirth.css','atelier/**','tests/rebirth.test.cjs']
+    paths: ['.github/workflows/v14-browser-qa.yml', 'tests/browser-check.cjs', 'tests/final-verification.cjs', 'tests/media-guard.cjs', 'tests/commerce.test.cjs', 'api/**', 'lib/**', 'database/**', 'rails.js', 'app.js', 'styles.css', 'assets/premium-runtime.js', 'tests/rails.test.cjs', 'identity.js', 'passport.html', 'tests/passports.test.cjs','tests/expansion.test.cjs','*.html','assets/concepts/**','assets/size-specs.json','tests/measurement.test.cjs']
 permissions:
   contents: read
 jobs:
