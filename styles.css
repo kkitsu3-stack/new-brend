@@ -416,3 +416,46 @@ body.identity-body #main.identity-page{width:100%;max-width:100%;min-width:0;mar
 
 /* Product artwork only: preserve existing storefront layout and full source framing. */
 .redesign-frame{width:100%;height:100%;min-width:0;display:grid;place-items:center;background:#242424;overflow:hidden}.redesign-photo{display:block;width:100%;height:100%;max-width:100%;object-fit:contain;object-position:center;transform:none!important;filter:none!important}.product-art .redesign-frame{height:100%;width:100%}.gallery-thumbs .redesign-frame{height:auto;aspect-ratio:3/4}.video-zoom .redesign-frame{height:auto;max-width:1122px;margin:auto}.video-zoom .redesign-photo{height:auto;width:100%;max-height:none}.outfit-piece .redesign-frame,.bag-product-image .redesign-frame{height:auto;aspect-ratio:3/4}.studio-gallery-photo [data-gallery-main]>.redesign-frame{height:100%;width:100%}
+
+/* V2.0.10 — premium purchase panel, product pages only */
+#product-detail .detail-copy{min-width:0}
+#product-detail .accuracy-product-heading{align-items:flex-start;gap:12px;margin-bottom:14px}
+#product-detail .detail-copy .accuracy-product-heading h1{font-size:clamp(24px,3vw,38px);letter-spacing:-.045em;font-weight:650;line-height:1.05}
+#product-detail .detail-copy #detail-price{font-size:clamp(14px,1.5vw,18px);font-weight:600;white-space:normal;text-align:right;line-height:1.25}
+#product-detail .detail-copy .color-label{padding:14px 0;border-top:1px solid #e7e3df;margin-top:18px}
+#product-detail .detail-copy .accuracy-views-label{font-size:12px;letter-spacing:.03em;margin-bottom:10px}
+#product-detail .detail-copy .gallery-thumbs{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:24px}
+#product-detail .detail-copy .gallery-thumbs:has(button:only-child){grid-template-columns:minmax(76px,110px)}
+#product-detail .detail-copy .gallery-thumbs button{border:1px solid #e6e2dd;border-radius:8px;overflow:hidden;background:#f6f4f1}
+#product-detail .detail-copy .gallery-thumbs button[aria-pressed=true]{border:1px solid #171717;box-shadow:0 0 0 1px #171717}
+#product-detail .detail-copy .gallery-thumbs button>span{font-size:10px;min-height:35px;padding:6px 3px;display:grid;place-items:center}
+#product-detail .purchase-panel{background:#faf9f7;border:1px solid #e5e0da;border-radius:16px;padding:clamp(14px,2.4vw,26px);margin:0 0 20px;box-shadow:0 8px 26px #26201808;min-width:0}
+#product-detail .purchase-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid #e5e0da;padding-bottom:13px;margin-bottom:18px}
+#product-detail .purchase-kicker{font-size:10px;letter-spacing:.12em;font-weight:700;margin:0;color:#a54a24}
+#product-detail .purchase-size-state{font-size:11px;margin:0;color:#57524c}
+#product-detail .purchase-panel .size-field{margin:0 0 9px;min-width:0}
+#product-detail .purchase-panel .size-field legend,#product-detail .purchase-panel .qty-label{font-size:12px;color:#292724;font-weight:600;margin-bottom:10px}
+#product-detail .purchase-panel .size-options{gap:7px}
+#product-detail .purchase-panel .size-options button{background:#fff;border:1px solid #dad5cf;border-radius:7px;min-height:48px;font-size:14px;font-weight:600;transition:background .15s,border-color .15s,color .15s}
+#product-detail .purchase-panel .size-options button[aria-pressed=true]{color:#fff;background:#171717;border-color:#171717;box-shadow:inset 0 -3px #b75b30}
+#product-detail .purchase-panel .size-jump{display:inline-block;font-size:12px;margin:2px 0 20px;text-underline-offset:4px;font-weight:500}
+#product-detail .purchase-summary{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding-top:17px;border-top:1px solid #e5e0da;margin-bottom:18px}
+#product-detail .purchase-quantity{min-width:0}
+#product-detail .purchase-stepper{display:flex;align-items:center;border:1px solid #d9d4ce;border-radius:8px;background:#fff;overflow:hidden}
+#product-detail .purchase-stepper button{width:38px;height:46px;border:0;background:#fff;font-size:22px;color:#171717;padding:0;flex:none}
+#product-detail .purchase-stepper button:disabled{color:#b6afa8;cursor:not-allowed}
+#product-detail .purchase-stepper #detail-qty{appearance:none;-webkit-appearance:none;display:block;margin:0;width:42px;min-height:46px;padding:0;text-align:center;text-align-last:center;font-size:16px;border:0;border-inline:1px solid #eee9e4;background:#fff;border-radius:0;color:#171717}
+#product-detail .purchase-total{display:grid;gap:5px;text-align:right;min-width:0}
+#product-detail .purchase-total>span{font-size:10px;letter-spacing:.06em;color:#625b53}
+#product-detail #purchase-total{font-size:clamp(17px,2.1vw,25px);font-weight:650;letter-spacing:-.03em;overflow-wrap:anywhere}
+#product-detail .purchase-actions{display:grid;grid-template-columns:1fr;gap:9px}
+#product-detail .purchase-actions #detail-add{min-height:56px;background:#151515;color:#fff;border:1px solid #151515;border-radius:8px;font-size:13px;font-weight:700;letter-spacing:.07em;margin:0}
+#product-detail .purchase-actions #detail-add:disabled{opacity:1;background:#dedbd6;border-color:#dedbd6;color:#514b45;cursor:not-allowed}
+#product-detail .purchase-actions #detail-wish{min-height:48px;border:1px solid #d9d4ce;border-radius:8px;background:#fff;margin:0;font-size:13px}
+#product-detail .purchase-panel #detail-status{min-height:0;margin:0;font-size:12px;line-height:1.4}
+#product-detail .purchase-panel #detail-status:not(:empty){margin-top:12px}
+#product-detail .purchase-note{color:#746c64;font-size:11px;line-height:1.5;text-align:center;margin:13px 0 0}
+#product-detail .purchase-panel :is(button,a,select):focus-visible,#product-detail .gallery-thumbs button:focus-visible{outline:2px solid #a54a24;outline-offset:3px}
+#product-detail .detail-info details{border-color:#e7e2dc}
+@media(max-width:380px){#product-detail .purchase-panel{padding:12px}#product-detail .purchase-panel .size-options{gap:4px}#product-detail .purchase-summary{gap:8px}#product-detail .purchase-stepper button{width:33px}#product-detail .purchase-stepper #detail-qty{width:36px}#product-detail .detail-copy .gallery-thumbs{gap:5px}}
+@media(prefers-reduced-motion:reduce){#product-detail .purchase-panel *{transition:none!important}}

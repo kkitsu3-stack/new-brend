@@ -85,12 +85,36 @@ function renderDetail(){const root=$("product-detail");if(!root)return;const p=c
  $("detail-price").textContent=money(p.price)+" · DEMO";$("detail-add").disabled=!selectedSize;
  for(const btn of document.querySelectorAll("[data-size]"))btn.setAttribute("aria-pressed",String(btn.dataset.size===selectedSize));
  $("detail-wish").textContent=wishText(p);$("detail-wish").setAttribute("aria-pressed",String(wishlist.includes(p.id)));
+ const quantity=Number($("detail-qty").value)||1;
+ if($("purchase-total"))$("purchase-total").textContent=money(p.price*quantity);
+ if($("purchase-size-state"))$("purchase-size-state").textContent=selectedSize?tr("Сонгосон: ","Selected: ")+selectedSize:tr("Размер сонгоно уу","Choose your size");
+ if($("purchase-minus"))$("purchase-minus").disabled=quantity<=1;
+ if($("purchase-plus"))$("purchase-plus").disabled=quantity>=10;
+ const addLabel=$("detail-add").querySelector("span");if(addLabel)addLabel.textContent=selectedSize?tr("САГСАНД НЭМЭХ","ADD TO BAG"):tr("РАЗМЕР СОНГОНО УУ","SELECT A SIZE");
+
  }
  const detailProduct=catalog.find(p=>p.id===$("product-detail")?.dataset.productId);
  if(detailProduct){
  const copy=document.querySelector("#product-detail .detail-copy"),title=copy?.querySelector("h1"),price=$("detail-price"),colour=copy?.querySelector(".color-label");
  if(title&&price&&colour){const heading=make("div",undefined,"accuracy-product-heading");title.before(heading);heading.append(title,price);const gallery=copy.parentElement.querySelector(".gallery-thumbs");if(gallery){const caption=make("p",undefined,"accuracy-views-label");caption.innerHTML='<span data-mn="Зургийн өнцөг" data-en="Product views">Зургийн өнцөг</span>';colour.after(caption,gallery);}}
  if(copy){const meta=make("div",undefined,"experience-meta");const first=make("span",titlesFor(detailProduct.collection));const second=make("span",detailProduct.concept?"DESIGN STUDY":"AI CONCEPT");meta.append(first,second);copy.prepend(meta);const links=make("div",undefined,"experience-links");const style=make("a","SHOP THE LOOK ↗");style.href="lookbook.html#shop-the-look";links.append(style);{const pass=make("a","DIGITAL PASSPORT ↗");pass.href="passport.html?serial=KTS-"+detailProduct.name.split(" / ").pop()+"-0001";links.append(pass);}copy.append(links);}
+ 
+ // V2.0.10: scoped product purchase experience; preserve original cart and size controls.
+ if(copy){
+ const field=copy.querySelector(".size-field"),guide=copy.querySelector(".size-jump"),qty=$("detail-qty"),qtyLabel=copy.querySelector(".qty-label"),add=$("detail-add"),wish=$("detail-wish"),status=$("detail-status");
+ if(field&&guide&&qty&&qtyLabel&&add&&wish&&status){
+ const panel=make("section",undefined,"purchase-panel");panel.setAttribute("aria-label","Product purchase");field.before(panel);
+ const head=make("div",undefined,"purchase-head"),legend=make("p",undefined,"purchase-kicker");legend.innerHTML='<span data-mn="ӨӨРИЙН ЗАГВАРАА СОНГО" data-en="MAKE IT YOURS">ӨӨРИЙН ЗАГВАРАА СОНГО</span>';const state=make("p",undefined,"purchase-size-state");state.id="purchase-size-state";head.append(legend,state);panel.append(head);
+ panel.append(field,guide);
+ const summary=make("div",undefined,"purchase-summary"),qtyGroup=make("div",undefined,"purchase-quantity"),stepper=make("div",undefined,"purchase-stepper");const minus=make("button","−"),plus=make("button","+");minus.id="purchase-minus";plus.id="purchase-plus";minus.type=plus.type="button";minus.setAttribute("aria-label","Decrease quantity");plus.setAttribute("aria-label","Increase quantity");
+ function changeQuantity(delta){const next=Math.max(1,Math.min(10,Number(qty.value)+delta));qty.value=String(next);qty.dispatchEvent(new Event("change",{bubbles:true}));}
+ minus.addEventListener("click",()=>changeQuantity(-1));plus.addEventListener("click",()=>changeQuantity(1));qty.addEventListener("change",renderDetail);stepper.append(minus,qty,plus);qtyGroup.append(qtyLabel,stepper);
+ const total=make("div",undefined,"purchase-total"),totalLabel=make("span");totalLabel.innerHTML='<span data-mn="НИЙТ · ТУРШИЛТ" data-en="TOTAL · DEMO">НИЙТ · ТУРШИЛТ</span>';const amount=make("strong");amount.id="purchase-total";amount.setAttribute("aria-live","polite");total.append(totalLabel,amount);summary.append(qtyGroup,total);panel.append(summary);
+ const actions=make("div",undefined,"purchase-actions");actions.append(add,wish);panel.append(actions,status);
+ const note=make("p",undefined,"purchase-note");note.innerHTML='<span data-mn="Загварын туршилт · Төлбөр, бодит захиалга идэвхгүй." data-en="Design preview · Payments and live orders disabled.">Загварын туршилт · Төлбөр, бодит захиалга идэвхгүй.</span>';panel.append(note);
+ const sizeButtons=[...field.querySelectorAll("[data-size]")];if(sizeButtons.length===1)selectedSize=sizeButtons[0].dataset.size;
+ }
+ }
  setupMeasurementGuide(detailProduct);
  for(const btn of document.querySelectorAll("[data-size]"))btn.addEventListener("click",()=>{selectedSize=sizesFor(detailProduct.id).includes(btn.dataset.size)?btn.dataset.size:null;renderDetail();$("detail-status").textContent="";});
  $("detail-add").addEventListener("click",()=>{const q=Number($("detail-qty").value),r=addCartItems(cart,detailProduct.id,selectedSize,q);if(!r.added){$("detail-status").textContent=tr("Размер сонгоно уу. Нэг размерын дээд хэмжээ 10.","Select a size. Limit: 10 per size.");return;}cart=r.rows;save();$("detail-status").textContent=r.added<q?tr("Дээд хэмжээнд тохируулан нэмлээ.","Added up to the per-size limit."):tr("Сагсанд нэмлээ.","Added to bag.");toast($("detail-status").textContent);});
