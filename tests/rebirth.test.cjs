@@ -1,6 +1,6 @@
 "use strict";
 const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
-const {REBIRTH_PIECES,REBIRTH_LOOKS,approvedMedia,draw}=require("../rebirth.js");
+const {REBIRTH_PIECES,REBIRTH_LOOKS,approvedMedia,draw,parseLocalPack}=require("../rebirth.js");
 const {catalog}=require("../app.js");
 const root=path.join(__dirname,"..");
 const read=p=>fs.readFileSync(path.join(root,p),"utf8");
@@ -8,3 +8,5 @@ test("six unique studies map to existing product IDs and Atelier anchors",()=>{a
 test("three concept outfits only contain valid unique studies",()=>{assert.equal(REBIRTH_LOOKS.length,3);for(const look of REBIRTH_LOOKS){assert.equal(new Set(look.items).size,look.items.length);for(const id of look.items)assert.ok(REBIRTH_PIECES.some(p=>p.id===id));}});
 test("media manifest fails closed and accepts only listed filenames",()=>{for(const x of [null,{}, {schema:0,files:[]},{schema:1,files:"x"}])assert.equal(approvedMedia(x).size,0);const expected=REBIRTH_PIECES.map(p=>p.file);assert.deepEqual([...approvedMedia({schema:1,files:[...expected,"../../other.webp",null,expected[0]]})],expected);for(const f of approvedMedia(JSON.parse(read("atelier/media/manifest.json"))))assert.ok(fs.existsSync(path.join(root,"atelier/media",f)));});
 test("editorial entry points and legacy checkout remain separate",()=>{assert.match(read("collection-home.html"),/id="rebirth-featured"/);assert.match(read("lookbook.html"),/id="rebirth-looks"/);assert.match(read("shop.html"),/rebirth-shop-link/);assert.equal(catalog.length,30);assert.doesNotMatch(read("rebirth.js"),/addCartItems\(|addLookItems\(/);});
+
+test("device pack accepts exactly six named WebP envelopes and rejects unsafe data",()=>{const head=Buffer.from("RIFF0000WEBPVP8 0000").toString("base64"),images=Object.fromEntries(REBIRTH_PIECES.map(p=>[p.file,"data:image/webp;base64,"+head])),raw=JSON.stringify({schema:1,images});assert.deepEqual(parseLocalPack(raw),images);assert.equal(parseLocalPack(JSON.stringify({schema:1,images:{...images,extra:"bad"}})),null);assert.equal(parseLocalPack(JSON.stringify({schema:1,images:{...images,[REBIRTH_PIECES[0].file]:"data:image/svg+xml;base64,AAAA"}})),null);assert.equal(parseLocalPack("x".repeat(1800001)),null);assert.match(read("shop.html"),/id="rebirth-shop"/);});
