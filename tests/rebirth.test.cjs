@@ -1,0 +1,10 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
+const {REBIRTH_PIECES,REBIRTH_LOOKS,approvedMedia,draw}=require("../rebirth.js");
+const {catalog}=require("../app.js");
+const root=path.join(__dirname,"..");
+const read=p=>fs.readFileSync(path.join(root,p),"utf8");
+test("six unique studies map to existing product IDs and Atelier anchors",()=>{assert.equal(REBIRTH_PIECES.length,6);assert.equal(new Set(REBIRTH_PIECES.map(p=>p.id)).size,6);for(const p of REBIRTH_PIECES){assert.ok(catalog.some(c=>c.id===p.id));assert.ok(read("atelier/index.html").includes('id="piece-'+p.id+'"'));for(const back of [true,false])assert.match(draw(p.id,p.group,back),/^<svg[\s\S]*<\/svg>$/);}});
+test("three concept outfits only contain valid unique studies",()=>{assert.equal(REBIRTH_LOOKS.length,3);for(const look of REBIRTH_LOOKS){assert.equal(new Set(look.items).size,look.items.length);for(const id of look.items)assert.ok(REBIRTH_PIECES.some(p=>p.id===id));}});
+test("media manifest fails closed and accepts only listed filenames",()=>{for(const x of [null,{}, {schema:0,files:[]},{schema:1,files:"x"}])assert.equal(approvedMedia(x).size,0);const expected=REBIRTH_PIECES.map(p=>p.file);assert.deepEqual([...approvedMedia({schema:1,files:[...expected,"../../other.webp",null,expected[0]]})],expected);for(const f of approvedMedia(JSON.parse(read("atelier/media/manifest.json"))))assert.ok(fs.existsSync(path.join(root,"atelier/media",f)));});
+test("editorial entry points and legacy checkout remain separate",()=>{assert.match(read("collection-home.html"),/id="rebirth-featured"/);assert.match(read("lookbook.html"),/id="rebirth-looks"/);assert.match(read("shop.html"),/rebirth-shop-link/);assert.equal(catalog.length,30);assert.doesNotMatch(read("rebirth.js"),/addCartItems\(|addLookItems\(/);});
