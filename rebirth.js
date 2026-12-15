@@ -18,6 +18,16 @@ else {const short=tees.has(id),crop=["mist","lunar","nova","bloom","chrome"].inc
 return '<svg viewBox="0 0 320 330" role="img" aria-label="'+(back?"Back":"Front")+' garment schematic"><defs><pattern id="mesh-'+id+'" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 0L8 8M8 0L0 8" stroke="#777" stroke-width=".7"/></pattern></defs><rect width="320" height="330" fill="#202022"/>'+shape+detail+art+'</svg>';
 }
 
+const REBIRTH_STORAGE="kitsune:rebirth:media:v1";
+function parseLocalPack(raw){
+ if(typeof raw!=="string"||raw.length>1800000)return null;
+ try{const p=JSON.parse(raw),files=REBIRTH_PIECES.map(x=>x.file),images=p.images;
+ if(p.schema!==1||!images||typeof images!=="object"||Array.isArray(images)||Object.keys(images).length!==files.length)return null;
+ for(const f of files){const v=images[f];if(typeof v!=="string"||!/^data:image\/webp;base64,[A-Za-z0-9+/]+={0,2}$/.test(v)||v.length>650000)return null;const head=atob(v.slice("data:image/webp;base64,".length,"data:image/webp;base64,".length+24));if(head.slice(0,4)!=="RIFF"||head.slice(8,12)!=="WEBP")return null;}
+ return Object.fromEntries(files.map(f=>[f,images[f]]));}catch{return null;}
+}
+function loadLocalPack(win){try{return parseLocalPack(win.localStorage.getItem(REBIRTH_STORAGE))||{};}catch{return {};}}
+
 function bootRebirth(doc,win){
  const roots=[...doc.querySelectorAll("[data-rebirth-section]")],detail=doc.querySelector("#product-detail"),entry=REBIRTH_PIECES.find(p=>p.id===detail?.dataset.productId);
  if(!roots.length&&!entry)return;
@@ -25,18 +35,26 @@ function bootRebirth(doc,win){
  const trans=(e,mn,en)=>{e.dataset.mn=mn;e.dataset.en=en;e.textContent=doc.documentElement.lang==="en"?en:mn;return e;};
  const mediaRoot="atelier/media/";
  const style=node("link");style.rel="stylesheet";style.href="rebirth.css";doc.head.append(style);
- let available=new Set(),mediaReady=Promise.resolve();const mediaJobs=[];
+ let available=new Set(),local=loadLocalPack(win),mediaReady=Promise.resolve();const mediaJobs=[];const refresh=()=>mediaJobs.forEach(fn=>fn());
  function media(p){const figure=node("figure","rebirth-media");const sketch=node("div","rebirth-sketch");sketch.innerHTML=draw(p.id,p.group,true).replaceAll("mesh-"+p.id,"mesh-"+p.id+"-"+(++sequence));figure.append(sketch);const cap=trans(node("figcaption"),"Дизайны зураглал · AI фото хүлээгдэж буй","Design sketch · AI photo pending");figure.append(cap);
- mediaJobs.push(()=>{if(!available.has(p.file))return;const im=node("img");im.alt=p.name+" — AI design concept";im.width=1122;im.height=1402;im.loading="lazy";im.decoding="async";im.addEventListener("load",()=>{sketch.replaceWith(im);trans(cap,"AI концепц · Үйлдвэрлэлийн дээж биш","AI concept · Not a production sample");},{once:true});im.src=mediaRoot+p.file;});
+ let generation=0,current=null;
+ mediaJobs.push(()=>{const next=local[p.file]||(available.has(p.file)?mediaRoot+p.file:null);if(next===current)return;current=next;const ticket=++generation;if(!next){figure.replaceChildren(sketch,cap);trans(cap,"Дизайны зураглал · AI фото хүлээгдэж буй","Design sketch · AI photo pending");return;}const im=node("img");im.alt=p.name+" — AI design concept";im.width=1122;im.height=1402;im.decoding="async";im.addEventListener("load",()=>{if(ticket!==generation)return;figure.replaceChildren(im,cap);trans(cap,local[p.file]?"AI концепц · Энэ төхөөрөмжийн preview":"AI концепц · Үйлдвэрлэлийн дээж биш",local[p.file]?"AI concept · Local device preview":"AI concept · Not a production sample");},{once:true});im.addEventListener("error",()=>{if(ticket!==generation)return;figure.replaceChildren(sketch,cap);trans(cap,"Зураг ачаалагдсангүй · Дизайны зураглал","Image unavailable · Design sketch");},{once:true});im.src=next;});
  return figure;}
  let sequence=0;
  function piece(p){const a=node("a","rebirth-piece");a.href="atelier/index.html#piece-"+p.id;a.append(media(p),node("span","rebirth-kicker",p.group),node("h3",null,p.name),trans(node("p"),p.mn,p.en));return a;}
- function heading(root,mn,en){root.classList.add("rebirth-module");root.append(node("p","rebirth-kicker","KITSUNE / REBIRTH — V2.1.2"),trans(node("h2"),mn,en),trans(node("p","rebirth-note"),"Шинэ дизайны урьдчилсан танилцуулга. Бодит худалдаа, үнэ, үйлдвэрлэлийн дээж баталгаажаагүй.","New design preview. No verified production samples, prices or live sales."));}
+ function heading(root,mn,en){root.classList.add("rebirth-module");root.append(node("p","rebirth-kicker","KITSUNE / REBIRTH — V2.1.3"),trans(node("h2"),mn,en),trans(node("p","rebirth-note"),"Шинэ дизайны урьдчилсан танилцуулга. Бодит худалдаа, үнэ, үйлдвэрлэлийн дээж баталгаажаагүй.","New design preview. No verified production samples, prices or live sales."));}
  function atelierLink(root){const a=trans(node("a","rebirth-link"),"Бүх 30 загвар үзэх ↗","Explore all 30 designs ↗");a.href="atelier/index.html";root.append(a);}
- for(const root of roots){const mode=root.dataset.rebirthSection;if(mode==="looks"){heading(root,"REBIRTH / ХОСЛОЛ","REBIRTH / SHOP THE LOOK");const grid=node("div","rebirth-looks");for(const look of REBIRTH_LOOKS){const article=node("article","rebirth-look");article.append(node("h3",null,look.name),trans(node("p"),look.mn,look.en));const row=node("div","rebirth-pieces");for(const id of look.items)row.append(piece(REBIRTH_PIECES.find(p=>p.id===id)));article.append(row);grid.append(article);}root.append(grid);atelierLink(root);}else{heading(root,"AFTER DARK. / ШИНЭ ЗАГВАРУУД","AFTER DARK. / NEW DESIGN STUDIES");const grid=node("div","rebirth-pieces rebirth-featured");for(const p of REBIRTH_PIECES)grid.append(piece(p));root.append(grid);atelierLink(root);}}
+ function importPanel(root){
+ const panel=node("div","rebirth-import"),label=trans(node("label"),"Зургийн бэлэн багцыг сонгох (.json)","Select prepared photo pack (.json)"),input=node("input"),clear=trans(node("button"),"Төхөөрөмжийн зургийг арилгах","Clear local photo pack"),status=trans(node("p","rebirth-note"),"Зөвхөн энэ браузерт хадгална. Серверт upload хийхгүй.","Saved in this browser only; does not upload to server.");status.setAttribute("role","status");input.type="file";input.accept=".json,application/json";input.id="rebirth-pack-input";label.htmlFor=input.id;clear.type="button";clear.disabled=!Object.keys(local).length;
+ if(Object.keys(local).length)trans(status,"Зургаан зураг энэ төхөөрөмжид бэлэн.","Six photos ready on this device.");
+ const say=(mn,en)=>trans(status,mn,en);
+ input.addEventListener("change",async()=>{const file=input.files?.[0];if(!file)return;input.disabled=true;clear.disabled=true;try{if(file.size>1800000)throw Error("pack size");const raw=await file.text(),parsed=parseLocalPack(raw);if(!parsed)throw Error("invalid pack");await Promise.all(Object.values(parsed).map(src=>new Promise((resolve,reject)=>{const im=new win.Image();im.onload=()=>im.naturalWidth===1122&&im.naturalHeight===1402?resolve():reject(Error("dimensions"));im.onerror=reject;im.src=src;})));let persisted=true;try{win.localStorage.setItem(REBIRTH_STORAGE,raw);}catch{persisted=false;}local=parsed;refresh();say(persisted?"6 зураг ачаалагдаж, энэ браузерт хадгалагдлаа.":"6 зураг ачаалагдсан. Браузерын хадгалалт боломжгүй тул энэ хуудсанд л харагдана.",persisted?"Six photos loaded and saved in this browser.":"Six photos loaded for this page only; browser storage unavailable.");}catch{say("Зургийн багц буруу эсвэл гэмтсэн байна.","Invalid or damaged photo pack.");}finally{input.value="";input.disabled=false;clear.disabled=!Object.keys(local).length;}});
+ clear.addEventListener("click",()=>{try{win.localStorage.removeItem(REBIRTH_STORAGE);}catch{say("Хадгалалтыг арилгаж чадсангүй.","Could not clear browser storage.");return;}local={};refresh();clear.disabled=true;say("Төхөөрөмжийн зургийг арилгалаа.","Local photo pack cleared.");});panel.append(label,input,clear,status);root.append(panel);
+ }
+ for(const root of roots){const mode=root.dataset.rebirthSection;if(mode==="looks"){heading(root,"REBIRTH / ХОСЛОЛ","REBIRTH / SHOP THE LOOK");const grid=node("div","rebirth-looks");for(const look of REBIRTH_LOOKS){const article=node("article","rebirth-look");article.append(node("h3",null,look.name),trans(node("p"),look.mn,look.en));const row=node("div","rebirth-pieces");for(const id of look.items)row.append(piece(REBIRTH_PIECES.find(p=>p.id===id)));article.append(row);grid.append(article);}root.append(grid);atelierLink(root);}else{heading(root,"AFTER DARK. / ШИНЭ ЗАГВАРУУД","AFTER DARK. / NEW DESIGN STUDIES");if(mode==="shop")importPanel(root);const grid=node("div","rebirth-pieces rebirth-featured");for(const p of REBIRTH_PIECES)grid.append(piece(p));root.append(grid);atelierLink(root);}}
  if(entry){const panel=node("aside","rebirth-module rebirth-detail");heading(panel,"ШИНЭ ХУВИЛБАРЫН КОНЦЕПЦ","NEXT DESIGN REVISION");panel.append(piece(entry));detail.after(panel);}
- mediaReady=win.fetch(mediaRoot+"manifest.json",{cache:"no-cache"}).then(res=>res.ok?res.json():null).then(json=>{available=approvedMedia(json);mediaJobs.forEach(fn=>fn());}).catch(()=>{});
+ refresh();mediaReady=win.fetch(mediaRoot+"manifest.json",{cache:"no-cache"}).then(res=>res.ok?res.json():null).then(json=>{available=approvedMedia(json);refresh();}).catch(()=>{});
  return mediaReady;
 }
-if(typeof module!=="undefined")module.exports={REBIRTH_PIECES,REBIRTH_LOOKS,approvedMedia,draw};
+if(typeof module!=="undefined")module.exports={REBIRTH_PIECES,REBIRTH_LOOKS,approvedMedia,draw,parseLocalPack};
 if(typeof document!=="undefined")bootRebirth(document,window);
