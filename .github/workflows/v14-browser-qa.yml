@@ -1,14 +1,14 @@
-name: KITSUNE V2.0.4 responsive autoplay QA
+name: KITSUNE V2.0.7 collection QA
 on:
   push:
     branches: [prototype]
-    paths: ['.github/workflows/v14-browser-qa.yml', 'tests/browser-check.cjs', 'tests/final-verification.cjs', 'tests/media-guard.cjs', 'tests/commerce.test.cjs', 'api/**', 'lib/**', 'database/**', 'rails.js', 'app.js', 'styles.css', 'assets/premium-runtime.js', 'tests/rails.test.cjs', 'identity.js', 'passport.html', 'tests/passports.test.cjs']
+    paths: ['.github/workflows/v14-browser-qa.yml', 'tests/browser-check.cjs', 'tests/final-verification.cjs', 'tests/media-guard.cjs', 'tests/commerce.test.cjs', 'api/**', 'lib/**', 'database/**', 'rails.js', 'app.js', 'styles.css', 'assets/premium-runtime.js', 'tests/rails.test.cjs', 'identity.js', 'passport.html', 'tests/passports.test.cjs','tests/expansion.test.cjs','*.html','assets/concepts/**']
 permissions:
   contents: read
 jobs:
   browser-qa:
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -19,7 +19,7 @@ jobs:
         run: |
           npm install --no-save --package-lock=false playwright@1.51.1
           npx playwright install --with-deps chromium webkit
-      - name: All 21 pages and browser interaction checks
+      - name: All 40 pages and browser interaction checks
         run: node tests/browser-check.cjs
       - name: Cold first paint and model framing
         run: node tests/media-guard.cjs
